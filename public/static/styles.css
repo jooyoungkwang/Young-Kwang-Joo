@@ -1081,3 +1081,59 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 .bv-stage.zoomed img { max-width: none; max-height: none; width: 240%; cursor: zoom-out; }
 @media (min-width: 900px) { .bv-stage.zoomed img { width: 160%; } }
 .bv-tip { text-align: center; color: #9a9a9a; font-size: .8rem; padding: 0 0 12px; }
+
+/* ============================================================
+   수정 2026-10-13 (수정 프롬프트)
+   ============================================================ */
+/* 예배시간 바: 오전/저녁 접두어 */
+.t-time small { font-size: .5em; font-weight: 500; color: rgba(255,255,255,.72); letter-spacing: 0; margin-right: 2px; vertical-align: .18em; }
+
+/* '전체 예배 안내 →' — 모든 화면에서 보이게 (1180px 이하: 바 아래 줄) */
+@media (max-width: 1180px) {
+  .times-inner { flex-wrap: wrap; }
+  .times-more { display: inline-flex; align-items: center; min-height: 44px; flex: 0 0 auto; }
+}
+@media (max-width: 640px) {
+  .times-more { display: inline-flex; align-self: flex-start; min-height: 44px; padding: 10px 20px; }
+}
+
+/* 터치 영역 44px 이상 */
+.btn-sm { min-height: 44px; }
+.nav-toggle { min-width: 44px; min-height: 44px; display: none; align-items: center; justify-content: center; flex-direction: column; }
+@media (max-width: 900px) { .nav-toggle { display: flex; } }
+.nav-toggle span { margin: 3px 0; }
+.nav-toggle.open span:nth-child(1) { transform: translateY(4.5px) rotate(45deg); }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-4.5px) rotate(-45deg); }
+
+/* 동역자 아코디언 */
+.cw-acc-list { margin-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+.cw-acc-item { border-bottom: 1px solid var(--line); }
+.cw-acc summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr 28px; align-items: center; gap: 16px; min-height: 64px; padding: 14px 0; }
+.cw-acc summary::-webkit-details-marker { display: none; }
+.cw-sum-name { font-weight: 600; font-size: 1.08rem; white-space: nowrap; }
+.cw-sum-name span { font-weight: 400; color: var(--muted); font-size: .9rem; margin-left: 2px; }
+.cw-sum-role { font-family: var(--mono); font-size: .76rem; letter-spacing: .06em; color: var(--blue); }
+.cw-sum-icon { position: relative; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 999px; transition: background .2s, border-color .2s; }
+.cw-sum-icon::before, .cw-sum-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); transition: transform .25s var(--ease), background .2s; }
+.cw-sum-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.cw-acc[open] .cw-sum-icon { background: var(--blue); border-color: var(--blue); }
+.cw-acc[open] .cw-sum-icon::before, .cw-acc[open] .cw-sum-icon::after { background: #fff; }
+.cw-acc[open] .cw-sum-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+.cw-acc summary:hover .cw-sum-name { color: var(--blue); }
+.cw-acc-body { display: grid; grid-template-columns: 140px 1fr; gap: 20px; padding: 4px 0 24px; animation: cwOpen .3s var(--ease); }
+.cw-acc-body img { width: 140px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 10px; background: #ddd; }
+.cw-acc-note { color: #3d3d3d; margin-bottom: 10px; }
+.cw-acc-text .pastor-list li { font-size: .9rem; padding: 7px 0; }
+.cw-acc-text .btn-ig { margin-top: 14px; }
+.cw-cols { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@keyframes cwOpen { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) { .cw-acc-list { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .cw-acc summary { grid-template-columns: 1fr 28px; gap: 2px 12px; }
+  .cw-sum-name { grid-column: 1; }
+  .cw-sum-role { grid-column: 1; grid-row: 2; }
+  .cw-sum-icon { grid-column: 2; grid-row: 1 / span 2; }
+  .cw-acc-body { grid-template-columns: 96px 1fr; gap: 14px; }
+  .cw-acc-body img { width: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { .cw-acc-body { animation: none; } }
