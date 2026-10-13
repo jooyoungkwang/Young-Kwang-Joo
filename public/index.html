@@ -180,20 +180,17 @@
 
           <article class="orig-media reveal" id="church-rocks">
             <!--
-              교회록스 영상 연결 방법: 유튜브 영상이 올라오면
-              아래 .poster 블록을 <div class="yt" data-yt="영상ID" data-title="교회록스"></div> 로 바꾸고,
-              버튼의 href 도 영상 주소로 바꿉니다. (현재는 포스터 + 유튜브 채널 연결)
+              교회록스 영상: 유튜브 쇼츠 jz2xqjUPA1s (세로 영상).
+              포스터를 썸네일로 보여주고, 누르면 그 자리에서 재생됩니다.
+              영상 교체: data-yt 값을 새 영상 ID로 바꾸면 됩니다. 썸네일은 data-thumb 이미지.
             -->
-            <a class="poster" href="https://www.youtube.com/@saemyungsung_church_GD/search?query=%EA%B5%90%ED%9A%8C%EB%A1%9D%EC%8A%A4" target="_blank" rel="noopener" aria-label="교회록스 영상 보러가기">
-              <img src="/static/images/church-rocks.jpg" alt="교회록스 포스터" loading="lazy" />
-              <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><span>Watch</span></span>
-            </a>
+            <div class="yt yt--short" data-yt="jz2xqjUPA1s" data-title="교회록스 — 하이록스하는 교회" data-thumb="/static/images/church-rocks.jpg"></div>
             <div class="orig-media-body">
               <p class="card-num">03</p>
               <h3>교회록스</h3>
               <p class="orig-tagline">하이록스 방식의 교회 운동 모임</p>
               <p>주일 오후 2시 30분, Physical Caring Center에서 함께 땀 흘리며 몸의 건강을 누립니다.</p>
-              <a class="btn btn-light btn-sm" href="https://www.youtube.com/@saemyungsung_church_GD/search?query=%EA%B5%90%ED%9A%8C%EB%A1%9D%EC%8A%A4" target="_blank" rel="noopener">교회록스 영상 보기 ↗</a>
+              <a class="btn btn-light btn-sm" href="https://youtube.com/shorts/jz2xqjUPA1s" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
             </div>
           </article>
         </div>
@@ -206,6 +203,7 @@
         <div class="section-head center">
           <p class="eyebrow">Welcome · 처음 오신 분</p>
           <h2 id="newcomer-title">여러분 오시기를<br class="br-mob" /> 손꼽아 기다리고 있어요!</h2>
+          <a class="newcomer-dm" href="#contact">궁금한 점은 인스타그램 DM으로 연락주세요 →</a>
         </div>
 
         <div class="welcome-grid">
@@ -256,6 +254,24 @@
           <!-- ※ 네이버/카카오 지도 임베드 코드를 받으면 아래 iframe 을 교체 -->
           <iframe title="국제새명성교회 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
             src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%8F%89%ED%83%9D%EC%8B%9C%20%EA%B3%A0%EB%8D%95%EA%B0%88%ED%8F%8910%EA%B8%B8%20161&z=16&output=embed"></iframe>
+        </div>
+
+        <!-- 연락처 — 인스타그램 DM / 전화 -->
+        <!-- ※ DM 링크(ig.me)는 인스타그램 앱이 있으면 앱의 DM 창으로, 없으면 웹으로 열립니다. 계정이 바뀌면 아래 두 곳의 아이디를 교체 -->
+        <div class="contact-box reveal" id="contact">
+          <div class="contact-text">
+            <p class="eyebrow eyebrow-light">Contact · 연락주세요</p>
+            <h3>궁금한 점이 있으면<br class="br-mob" /> 편하게 연락주세요</h3>
+            <p>처음 오시는 길, 주차, 자녀 공간, 무엇이든 괜찮아요. 인스타그램 DM으로 메시지를 보내주세요.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-dm" href="https://ig.me/m/gukje_saemyungsung" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
+              인스타그램 DM 보내기
+            </a>
+            <a class="btn btn-ghost" href="tel:0316689182">전화 031-668-9182</a>
+            <p class="contact-id mono-label">@gukje_saemyungsung</p>
+          </div>
         </div>
       </div>
     </section>
@@ -537,6 +553,12 @@
 
   </main>
 
+  <!-- 플로팅 DM 버튼 — 첫 화면을 지나면 나타남 -->
+  <a class="dm-float" id="dmFloat" href="https://ig.me/m/gukje_saemyungsung" target="_blank" rel="noopener" aria-label="인스타그램 DM으로 문의하기">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.7 3 11.5c0 2.5 1.1 4.7 2.9 6.2V21l3-1.6c1 .3 2 .4 3.1.4 5.1 0 9-3.7 9-8.4S17.1 3 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m7.5 13.5 3-3.2 2.2 2 3.8-2.8-3 3.3-2.2-2z" fill="currentColor"/></svg>
+    <span>DM 문의</span>
+  </a>
+
   <!-- ======================= 푸터 ======================= -->
   <footer class="site-footer" id="footer">
     <div class="container">
@@ -556,6 +578,7 @@
           <p class="mono-label">Follow</p>
           <p><a href="https://www.youtube.com/@saemyungsung_church_GD/" target="_blank" rel="noopener">YouTube ↗</a></p>
           <p><a href="https://www.instagram.com/gukje_saemyungsung" target="_blank" rel="noopener">Instagram ↗</a></p>
+          <p><a href="https://ig.me/m/gukje_saemyungsung" target="_blank" rel="noopener">Instagram DM ↗</a></p>
         </div>
         <div class="footer-col">
           <p class="mono-label">Menu</p>

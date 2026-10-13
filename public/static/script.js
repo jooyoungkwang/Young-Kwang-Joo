@@ -76,7 +76,8 @@
     var title = el.getAttribute("data-title") || "유튜브 영상";
 
     var img = document.createElement("img");
-    img.src = "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
+    // data-thumb 가 있으면 그 이미지를 썸네일로 사용 (쇼츠 등 가로 썸네일이 없는 영상용)
+    img.src = el.getAttribute("data-thumb") || ("https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg");
     img.alt = title;
     img.loading = "lazy";
     img.decoding = "async";
@@ -162,6 +163,20 @@
       }, 5000);
     }
     update();
+  }
+
+  /* ---------- 플로팅 DM 버튼: 첫 화면을 지나면 표시, 연락처 박스가 보이면 숨김 ---------- */
+  var dm = document.getElementById("dmFloat");
+  var contactBox = document.getElementById("contact");
+  if (dm) {
+    var toggleDm = function () {
+      var past = window.scrollY > window.innerHeight * 0.8;
+      var r = contactBox ? contactBox.getBoundingClientRect() : null;
+      var contactVisible = r && r.top < window.innerHeight && r.bottom > 0;
+      dm.classList.toggle("show", past && !contactVisible);
+    };
+    window.addEventListener("scroll", toggleDm, { passive: true });
+    toggleDm();
   }
 
   /* ---------- 스크롤 리빌 애니메이션 ---------- */

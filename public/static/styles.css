@@ -625,3 +625,49 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
   .care-depts li { flex: 1 1 50%; border-left: 0; border-top: 1px solid var(--line); }
   .map-embed--wide { height: 260px; }
 }
+
+/* ---------- 연락처 (인스타그램 DM) ---------- */
+.contact-box {
+  margin-top: 20px; border-radius: var(--radius); padding: clamp(36px, 5vw, 56px) clamp(28px, 4vw, 52px);
+  background: var(--ink); color: #fff; position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center;
+}
+.contact-box::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 50% 90% at 100% 100%, rgba(3,90,172,.55), transparent 70%);
+}
+.contact-box > * { position: relative; }
+.contact-box h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 500; letter-spacing: -0.02em; margin: 10px 0 12px; }
+.contact-text > p:not(.eyebrow) { color: #c4c4c4; }
+.contact-actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; max-width: 340px; justify-self: end; width: 100%; }
+.btn-dm { background: #fff; color: var(--ink); border-color: #fff; padding: 16px 28px; font-size: 1rem; }
+.btn-dm svg { width: 20px; height: 20px; }
+.btn-dm:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+.contact-id { text-align: center; color: #8e8e8e !important; margin: 4px 0 0; text-transform: none; letter-spacing: 0.08em; }
+
+.dm-float {
+  position: fixed; right: 20px; bottom: 20px; z-index: 90;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 20px 13px 16px; border-radius: 999px;
+  background: var(--blue); color: #fff; font-weight: 600; font-size: 0.92rem;
+  box-shadow: 0 12px 30px rgba(3,90,172,.35), 0 2px 6px rgba(0,0,0,.2);
+  opacity: 0; transform: translateY(16px); pointer-events: none;
+  transition: opacity .35s, transform .35s var(--ease), background .2s;
+}
+.dm-float svg { width: 20px; height: 20px; }
+.dm-float.show { opacity: 1; transform: none; pointer-events: auto; }
+.dm-float:hover { background: var(--blue-deep); }
+body.nav-open .dm-float { opacity: 0; pointer-events: none; }
+
+/* 세로 쇼츠 — 카드는 16:9 유지, 재생 시 세로 영상이 가운데 */
+.yt--short.is-playing { background: #000; }
+.yt--short.is-playing iframe { left: 50%; width: 31.64%; transform: translateX(-50%); } /* 16:9 상자 안 9:16 영상 = 높이 기준 폭 31.64% */
+
+@media (max-width: 900px) {
+  .contact-box { grid-template-columns: 1fr; }
+  .contact-actions { justify-self: stretch; max-width: none; }
+}
+@media (max-width: 640px) {
+  .dm-float { right: 14px; bottom: 14px; padding: 12px 16px 12px 14px; }
+}
+.newcomer-dm { display: inline-block; margin-top: 18px; color: var(--blue); font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
