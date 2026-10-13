@@ -335,3 +335,80 @@
   window.addEventListener("scroll", highlightNav, { passive: true });
   highlightNav();
 })();
+
+/* ---------- 주보 (최신 + 지난 주보 선택 + 크게 보기) ---------- */
+(function () {
+  var dataEl = document.getElementById("bulletinData");
+  if (!dataEl) return;
+  var list;
+  try { list = JSON.parse(dataEl.textContent); } catch (e) { return; }
+  list.sort(function (a, b) { return b.date.localeCompare(a.date); });
+  var sel = document.getElementById("bulletinSelect");
+  var pagesEl = document.getElementById("bulletinPages");
+  var dateEl = document.getElementById("bulletinDate");
+  var viewer = document.getElementById("bulletinViewer");
+  var vImg = document.getElementById("bvImg");
+  var vTitle = document.getElementById("bvTitle");
+  var vCount = document.getElementById("bvCount");
+  var current = null, idx = 0;
+
+  function fmt(d) { var p = d.split("-"); return p[0] + "년 " + (+p[1]) + "월 " + (+p[2]) + "일"; }
+
+  list.forEach(function (b, i) {
+    var o = document.createElement("option");
+    o.value = i; o.textContent = fmt(b.date) + (i === 0 ? " (최신)" : "");
+    sel.appendChild(o);
+  });
+
+  function render(i) {
+    current = list[i];
+    dateEl.innerHTML = '<span class="caption-label">' + (i === 0 ? "Latest" : "Archive") + "</span> " + fmt(current.date) + " 주보";
+    pagesEl.innerHTML = "";
+    current.pages.forEach(function (src, n) {
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "bulletin-page";
+      btn.setAttribute("aria-label", fmt(current.date) + " 주보 " + (n + 1) + "쪽 크게 보기");
+      var img = document.createElement("img");
+      img.src = src; img.alt = fmt(current.date) + " 주보 " + (n + 1) + "쪽"; img.loading = "lazy";
+      btn.appendChild(img);
+      btn.addEventListener("click", function () { open(n); });
+      pagesEl.appendChild(btn);
+    });
+  }
+  var stage = document.getElementById("bvStage");
+  vImg.addEventListener("click", function (e) { e.stopPropagation(); stage.classList.toggle("zoomed"); });
+  function show() {
+    stage.classList.remove("zoomed"); stage.scrollTo(0, 0);
+    vImg.src = current.pages[idx];
+    vImg.alt = fmt(current.date) + " 주보 " + (idx + 1) + "쪽";
+    vTitle.textContent = fmt(current.date) + " 주보";
+    vCount.textContent = (idx + 1) + " / " + current.pages.length;
+  }
+  function open(n) {
+    idx = n; show();
+    if (viewer.showModal) viewer.showModal(); else viewer.setAttribute("open", "");
+    document.body.style.overflow = "hidden";
+  }
+  function close() { if (viewer.close) viewer.close(); else viewer.removeAttribute("open"); }
+  function step(d) { idx = (idx + d + current.pages.length) % current.pages.length; show(); }
+
+  viewer.addEventListener("close", function () { document.body.style.overflow = ""; });
+  document.getElementById("bvClose").addEventListener("click", close);
+  document.getElementById("bvPrev").addEventListener("click", function () { step(-1); });
+  document.getElementById("bvNext").addEventListener("click", function () { step(1); });
+  viewer.addEventListener("click", function (e) { if (e.target === viewer || e.target.classList.contains("bv-stage")) close(); });
+  viewer.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+  var sx = null;
+  viewer.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener("touchend", function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (stage.classList.contains("zoomed")) return;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+  });
+  sel.addEventListener("change", function () { render(+sel.value); });
+  render(0);
+})();
