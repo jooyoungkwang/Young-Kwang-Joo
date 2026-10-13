@@ -439,59 +439,159 @@
     </section>
 
     <!-- ======================= 돌봄 (Care) ======================= -->
+    <!--
+      구조: 첫 화면은 큰 카드 2개(소그룹 / 양육프로그램) → 누르면 상세 패널
+            (모바일: 아래에서 올라오는 바텀시트 · 데스크톱: 가운데 모달)
+      내용 수정: 아래 <template id="sheet-groups">, <template id="sheet-programs"> 안의 목록만 고치면 됩니다.
+      ※ 시간·장소·담당자는 변경될 수 있으니 주기적으로 확인
+    -->
     <section class="section" id="care" aria-labelledby="care-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Care · 돌봄</p>
-          <h2 id="care-title">영혼육의 전 인격적인 돌봄</h2>
-          <p class="lead">영혼과 마음, 몸과 일상까지 함께 돌봅니다.</p>
+          <h2 id="care-title">함께 자라는 돌봄</h2>
+          <p class="lead">예배 후 이어지는 소그룹과, 영혼과 몸을 함께 돌보는 양육프로그램이 있습니다.</p>
         </div>
 
-        <!-- ※ 돌봄 내용은 이전 홈페이지(smschurch.net)의 돌봄·우리의 누림 섹션 기준. 프로그램이 바뀌면 카드만 수정 -->
-        <div class="care-grid">
-          <article class="care-card reveal">
-            <p class="card-num">01 · Soul</p>
-            <h3>영혼의 돌봄</h3>
-            <p>목장모임 · 여전도회 · 남선교회 · 청년부, 예배 후 소그룹에서 말씀과 삶을 나눕니다.</p>
-            <ul class="tag-list">
-              <li>목장모임</li><li>바이블런치 온라인 목장</li><li>Welcome SMS 새가족반</li>
-            </ul>
-          </article>
+        <div class="care-main">
+          <button type="button" class="care-tile" data-sheet="sheet-groups" aria-haspopup="dialog">
+            <span class="care-tile-top">
+              <span class="card-num">01 · Small Group</span>
+              <span class="care-tile-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="care-tile-title">소그룹</span>
+            <span class="care-tile-desc">예배 후 함께 말씀과 삶을 나눕니다.</span>
+            <span class="care-chips" aria-hidden="true">
+              <span>여전도회</span><span>남선교회</span><span>청년부</span><span>목장모임 8</span>
+            </span>
+            <span class="care-tile-cta">모임 보기 →</span>
+          </button>
 
-          <article class="care-card care-card--photo reveal">
-            <div class="care-photo"><img src="/static/images/care-god-sees-me.jpg" alt="하나님이 보는 나 프로그램" loading="lazy" /></div>
-            <p class="card-num">02 · Mind</p>
-            <h3>마음의 돌봄</h3>
-            <p>'하나님이 보는 나' — 전문검사와 목회적 적용으로 내면의 치유를 누립니다. '행복을 찾아서' 양육 과정이 함께합니다.</p>
-          </article>
-
-          <article class="care-card care-card--photo reveal">
-            <div class="care-photo"><img src="/static/images/care-holy-body.jpg" alt="내 몸은 구주의 성전이니 HOLY BODY" loading="lazy" /></div>
-            <p class="card-num">03 · Body</p>
-            <h3>몸의 돌봄</h3>
-            <p>Physical Caring Center에서 재활·슬링 운동 전문가와 함께하는 HOLY BODY, 교회록스와 런조이로 몸의 건강을 누립니다.</p>
-          </article>
-
-          <article class="care-card care-card--photo reveal">
-            <div class="care-photo care-photo--duo">
-              <img src="/static/images/care-playground.jpg" alt="교회 실내놀이터" loading="lazy" />
-              <img src="/static/images/care-mothers-room.jpg" alt="자모실" loading="lazy" />
-            </div>
-            <p class="card-num">04 · Family</p>
-            <h3>가정과 자녀의 돌봄</h3>
-            <p>전문 선생님이 돌보는 자녀 공간, 실내놀이터와 자모실이 있습니다. 예배 후에는 함께 식사합니다.</p>
-          </article>
+          <button type="button" class="care-tile care-tile--dark" data-sheet="sheet-programs" aria-haspopup="dialog">
+            <span class="care-tile-top">
+              <span class="card-num">02 · Programs</span>
+              <span class="care-tile-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="care-tile-title">양육프로그램</span>
+            <span class="care-tile-desc">영혼과 몸, 삶의 자리마다 복음을 누리도록 돕습니다.</span>
+            <span class="care-chips" aria-hidden="true">
+              <span>영혼 8</span><span>육 5</span><span>기타 8</span>
+            </span>
+            <span class="care-tile-cta">프로그램 보기 →</span>
+          </button>
         </div>
-
-        <ul class="care-depts reveal" aria-label="다음세대 부서">
-          <li><b>enLove</b><span>유아부 · 0-4세</span></li>
-          <li><b>enSeeds</b><span>유치부 · 5-7세</span></li>
-          <li><b>enKidz</b><span>초등부</span></li>
-          <li><b>enTeenz</b><span>중고등부</span></li>
-          <li><b>enYouth</b><span>청년부</span></li>
-        </ul>
       </div>
     </section>
+
+    <!-- ---------- 상세 패널 (바텀시트 / 모달) ---------- -->
+    <div class="sheet" id="careSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+      <div class="sheet-backdrop" data-close></div>
+      <div class="sheet-panel" tabindex="-1">
+        <div class="sheet-grab" aria-hidden="true"><span></span></div>
+        <header class="sheet-head">
+          <div>
+            <p class="mono-label" id="sheetLabel"></p>
+            <h3 id="sheetTitle"></h3>
+          </div>
+          <button type="button" class="sheet-close" data-close aria-label="닫기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </header>
+        <div class="sheet-body" id="sheetBody"></div>
+      </div>
+    </div>
+
+    <!-- 소그룹 상세 (순서 유지: 여전도회 → 남선교회 → 청년부 → 목장모임) -->
+    <template id="sheet-groups" data-label="Small Group · 01" data-title="소그룹">
+      <p class="sheet-intro">11시 30분 예배 직후, 각 모임으로 함께 이어집니다.</p>
+
+      <div class="group-block">
+        <h4>여전도회</h4>
+        <dl class="info-rows">
+          <div><dt>시간</dt><dd>11시 30분 예배 직후</dd></div>
+          <div><dt>장소</dt><dd>1·2·4여전도회 <b>2층</b><br />3여전도회 <b>3층</b></dd></div>
+        </dl>
+      </div>
+
+      <div class="group-block">
+        <h4>남선교회</h4>
+        <dl class="info-rows">
+          <div><dt>시간</dt><dd>11시 30분 예배 직후</dd></div>
+          <div><dt>장소</dt><dd>3층 본당</dd></div>
+        </dl>
+      </div>
+
+      <div class="group-block">
+        <h4>청년부</h4>
+        <dl class="info-rows">
+          <div><dt>시간</dt><dd>11시 30분 예배 직후</dd></div>
+          <div><dt>장소</dt><dd>3층 본당</dd></div>
+        </dl>
+      </div>
+
+      <div class="group-block">
+        <h4>목장모임 <span class="count">8</span></h4>
+        <ul class="mok-list">
+          <li><span class="mok-name">1목장</span><span class="mok-leader">김나래 교육사</span><span class="mok-time">목요일 오후 4시</span><span class="mok-place">비사이드 네일샵 (평택예술의전당 쪽)</span></li>
+          <li><span class="mok-name">2목장</span><span class="mok-leader">송원자 권사</span><span class="mok-time">주일 오후 1시 30분</span><span class="mok-place">교회 2층</span></li>
+          <li><span class="mok-name">3목장</span><span class="mok-leader">강정임 권사</span><span class="mok-time">주일 저녁 6시 30분</span><span class="mok-place">교회 2층 감사반</span></li>
+          <li><span class="mok-name">5목장</span><span class="mok-leader">이정민 교육사</span><span class="mok-time">목요일 오후 2시</span><span class="mok-place">교회 2층 교사라운지</span></li>
+          <li><span class="mok-name">9목장</span><span class="mok-leader">박충만 안수집사</span><span class="mok-time">주일 오후 1시 30분</span><span class="mok-place">교사라운지</span></li>
+          <li><span class="mok-name">10목장</span><span class="mok-leader">박지안 권사</span><span class="mok-time">주일 오후 1시 30분</span><span class="mok-place">교회 2층</span></li>
+          <li><span class="mok-name">11목장</span><span class="mok-leader">제임스리</span><span class="mok-time">주일 오후 1시 20분</span><span class="mok-place">교회 2층 초등부실</span></li>
+          <li><span class="mok-name">새출모</span><span class="mok-leader">김다정 전도사</span><span class="mok-time">목요일 12시</span><span class="mok-place">1층 로비</span></li>
+        </ul>
+      </div>
+
+      <a class="sheet-cta" href="https://ig.me/m/gukje_saemyungsung" target="_blank" rel="noopener">어느 모임이 맞을지 궁금하다면 DM으로 물어보세요 ↗</a>
+    </template>
+
+    <!-- 양육프로그램 상세 (카테고리: 영혼 / 육 / 기타) -->
+    <template id="sheet-programs" data-label="Programs · 02" data-title="양육프로그램">
+      <p class="sheet-intro">영혼과 몸, 삶의 자리마다 복음을 누리도록 돕는 프로그램입니다.</p>
+
+      <div class="prog-tabs" role="tablist" aria-label="양육프로그램 분류">
+        <button type="button" role="tab" class="prog-tab" aria-selected="true" data-tab="soul">영혼 <span>8</span></button>
+        <button type="button" role="tab" class="prog-tab" aria-selected="false" data-tab="body">육 <span>5</span></button>
+        <button type="button" role="tab" class="prog-tab" aria-selected="false" data-tab="etc">기타 <span>8</span></button>
+      </div>
+
+      <div class="prog-panel" role="tabpanel" data-panel="soul">
+        <ul class="prog-list">
+          <li>Welcome SMS</li>
+          <li>복음을 누리는 우리</li>
+          <li>예배의 여운</li>
+          <li>찬양을 누리다</li>
+          <li>섬김을 누리다</li>
+          <li>생각재부팅</li>
+          <li>행복을 찾아서</li>
+          <li>나는 하나님의 동역자입니다</li>
+        </ul>
+      </div>
+      <div class="prog-panel" role="tabpanel" data-panel="body" hidden>
+        <ul class="prog-list">
+          <li>교회록스</li>
+          <li>육의 건강</li>
+          <li>내 몸은 구주의 성전이니</li>
+          <li>EG FS</li>
+          <li>런조이</li>
+        </ul>
+      </div>
+      <div class="prog-panel" role="tabpanel" data-panel="etc" hidden>
+        <ul class="prog-list">
+          <li>샬롬 앙상블</li>
+          <li>바울전도대</li>
+          <li>자녀교육에서 복음을 누리다</li>
+          <li>돕는 배필</li>
+          <li>가보지 않은 길</li>
+          <li>직분을 누리다</li>
+          <li>다음세대가 복음을 누리다</li>
+          <li>축구모임</li>
+        </ul>
+      </div>
+
+      <a class="sheet-cta" href="https://ig.me/m/gukje_saemyungsung" target="_blank" rel="noopener">프로그램 일정·신청은 DM으로 문의해 주세요 ↗</a>
+    </template>
 
     <!-- ======================= 영상 ======================= -->
     <section class="section section-dark" id="videos" aria-labelledby="videos-title">

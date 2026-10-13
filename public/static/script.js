@@ -165,6 +165,109 @@
     update();
   }
 
+  /* ---------- 돌봄 상세 패널 (모바일 바텀시트 / 데스크톱 모달) ----------
+     열기: [data-sheet="템플릿ID"] 버튼
+     닫기: 닫기 버튼 · 바깥(배경) 클릭 · ESC · 모바일에서 아래로 스와이프 */
+  var sheet = document.getElementById("careSheet");
+  if (sheet) {
+    var panel = sheet.querySelector(".sheet-panel");
+    var body = document.getElementById("sheetBody");
+    var titleEl = document.getElementById("sheetTitle");
+    var labelEl = document.getElementById("sheetLabel");
+    var lastFocus = null;
+    var isMobile = function () { return window.matchMedia("(max-width: 720px)").matches; };
+
+    var bindTabs = function () {
+      var tabs = body.querySelectorAll(".prog-tab");
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+          body.querySelectorAll(".prog-panel").forEach(function (p) {
+            p.hidden = p.getAttribute("data-panel") !== tab.getAttribute("data-tab");
+          });
+        });
+      });
+    };
+
+    var openSheet = function (tplId, trigger) {
+      var tpl = document.getElementById(tplId);
+      if (!tpl) return;
+      lastFocus = trigger || document.activeElement;
+      titleEl.textContent = tpl.getAttribute("data-title") || "";
+      labelEl.textContent = tpl.getAttribute("data-label") || "";
+      body.innerHTML = "";
+      body.appendChild(tpl.content.cloneNode(true));
+      body.scrollTop = 0;
+      bindTabs();
+      panel.style.removeProperty("--drag");
+      sheet.hidden = false;
+      document.body.classList.add("sheet-open");
+      // 다음 프레임에 열림 클래스 → 트랜지션 동작
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        sheet.classList.add("is-open");
+        panel.focus({ preventScroll: true });
+      }); });
+    };
+
+    var closeSheet = function () {
+      if (sheet.hidden) return;
+      sheet.classList.remove("is-open");
+      panel.style.removeProperty("--drag");
+      var done = function () {
+        sheet.hidden = true;
+        document.body.classList.remove("sheet-open");
+        if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      };
+      if (reduceMotion) done(); else setTimeout(done, 340);
+    };
+
+    document.querySelectorAll("[data-sheet]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openSheet(btn.getAttribute("data-sheet"), btn); });
+    });
+    sheet.querySelectorAll("[data-close]").forEach(function (el) { el.addEventListener("click", closeSheet); });
+    document.addEventListener("keydown", function (e) {
+      if (sheet.hidden) return;
+      if (e.key === "Escape") { closeSheet(); return; }
+      // 포커스가 패널 밖으로 나가지 않도록
+      if (e.key === "Tab") {
+        var f = panel.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    // 모바일 스와이프로 닫기: 손잡이·헤더는 언제나, 본문은 맨 위까지 스크롤된 상태에서 아래로 끌면
+    var startY = 0, dy = 0, dragging = false, startT = 0;
+    var onStart = function (e) {
+      if (!isMobile()) return;
+      var inBody = body.contains(e.target);
+      if (inBody && body.scrollTop > 0) return;
+      dragging = true; dy = 0; startY = e.touches[0].clientY; startT = Date.now();
+    };
+    var onMove = function (e) {
+      if (!dragging) return;
+      dy = e.touches[0].clientY - startY;
+      if (dy <= 0) { panel.classList.remove("dragging"); panel.style.setProperty("--drag", "0px"); return; }
+      if (e.cancelable) e.preventDefault();
+      panel.classList.add("dragging");
+      panel.style.setProperty("--drag", dy + "px");
+    };
+    var onEnd = function () {
+      if (!dragging) return;
+      dragging = false;
+      panel.classList.remove("dragging");
+      var fast = dy > 60 && (Date.now() - startT) < 250;
+      if (dy > panel.offsetHeight * 0.25 || fast) closeSheet();
+      else panel.style.setProperty("--drag", "0px");
+    };
+    panel.addEventListener("touchstart", onStart, { passive: true });
+    panel.addEventListener("touchmove", onMove, { passive: false });
+    panel.addEventListener("touchend", onEnd);
+    panel.addEventListener("touchcancel", onEnd);
+  }
+
   /* ---------- 플로팅 DM 버튼: 첫 화면을 지나면 표시, 연락처 박스가 보이면 숨김 ---------- */
   var dm = document.getElementById("dmFloat");
   var contactBox = document.getElementById("contact");
