@@ -1137,3 +1137,12 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
   .cw-acc-body img { width: 96px; }
 }
 @media (prefers-reduced-motion: reduce) { .cw-acc-body { animation: none; } }
+/* 교회 소개 머리 — 사진 배너 대신 간결한 제목 */
+.intro-head { padding-bottom: 8px; }
+.intro-head h2 { margin-bottom: 18px; }
+.intro-facts-inline { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.intro-facts-inline div { display: flex; gap: 10px; align-items: baseline; }
+.intro-facts-inline dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; color: var(--muted); }
+.intro-facts-inline dd { font-weight: 500; }
+.welcome-grid { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) { .welcome-grid { grid-template-columns: 1fr; } }
