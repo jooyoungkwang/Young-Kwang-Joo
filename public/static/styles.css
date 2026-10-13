@@ -774,3 +774,136 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .sheet-panel, .sheet-backdrop { transition: none; }
 }
+
+/* ============================================================
+   랜딩 예배시간 바 — 주일예배 / 평일예배 2묶음
+   ============================================================ */
+.times-inner { gap: clamp(20px, 3vw, 44px); }
+.times-group { flex: 1; display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); min-width: 0; }
+.times-group + .times-group { padding-left: clamp(20px, 3vw, 44px); border-left: 1px solid rgba(255,255,255,.22); }
+.times-group .times-label { writing-mode: horizontal-tb; }
+.times-group .times-list li { padding: 0 clamp(10px, 1.6vw, 22px); }
+.times-group .times-list li:first-child { border-left: 0; padding-left: 0; }
+.t-name em { font-style: normal; font-family: var(--mono); font-size: 0.72em; color: var(--blue-soft); margin-left: 2px; }
+.times-group .t-time { font-size: clamp(1.35rem, 2.3vw, 2rem); }
+@media (max-width: 1180px) {
+  .times-group { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .times-more { display: none; }
+}
+@media (max-width: 640px) {
+  .times-inner { flex-direction: column; align-items: stretch; gap: 14px; }
+  .times-group { width: 100%; flex-direction: row; align-items: center; gap: 12px; }
+  .times-group + .times-group { padding-left: 0; border-left: 0; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.16); }
+  .times-group .times-label { width: 64px; flex-shrink: 0; font-size: 0.62rem; letter-spacing: 0.12em; line-height: 1.5; }
+  .times-group .times-list li { padding: 0 8px; }
+  .times-group .t-name { font-size: 0.72rem; white-space: nowrap; }
+  .times-group .t-time { font-size: 1.3rem; }
+  .landing-inner { padding-bottom: 250px; }
+}
+
+/* ============================================================
+   예배시간표 — 데스크톱: 표 / 모바일: 주일예배 · 평일예배 · 다음세대 카드
+   ============================================================ */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sched-wrap { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.sched { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sched thead th {
+  text-align: left; font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.18em;
+  color: var(--muted); padding: 18px 28px; background: var(--ivory); border-bottom: 1px solid var(--line);
+}
+.sched thead th:first-child { width: 20%; }
+.sched thead th:nth-child(2) { width: 30%; }
+.sched thead th:nth-child(3) { width: 25%; }
+.sched td, .sched .sched-cat { padding: 17px 28px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.sched-group:last-of-type tr:last-child td { border-bottom: 0; }
+.sched tbody + tbody tr:first-child > * { border-top: 2px solid var(--line); }
+.sched .sched-cat { text-align: left; vertical-align: top; padding-top: 20px; border-right: 1px solid var(--line); }
+.sched-group:last-of-type .sched-cat { border-bottom: 0; }
+.cat-en { display: block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; font-weight: 500; }
+.cat-ko { display: block; font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
+.s-name { font-weight: 500; font-size: 1.04rem; }
+.s-time { color: var(--blue); font-weight: 600; font-size: 1.04rem; }
+.s-place { color: #4a4a4a; }
+.sched tbody tr:hover td { background: rgba(3,90,172,.035); }
+.sched-group--next .s-name { letter-spacing: -0.01em; }
+.sched-note { padding: 16px 28px; border-top: 1px solid var(--line); background: var(--ivory); font-size: 0.92rem; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+.sched-note a { color: var(--blue); font-weight: 500; }
+
+/* ---------- 예배 영상 / 링크 ---------- */
+.wvideo {
+  margin-top: 20px; display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(24px, 4vw, 48px); align-items: center;
+  background: var(--ink); color: #fff; border-radius: var(--radius); padding: clamp(28px, 4vw, 48px);
+}
+.wvideo .mono-label { color: var(--blue-soft); }
+.wvideo h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500; letter-spacing: -0.02em; margin-bottom: 10px; }
+.wvideo-text > p:not(.mono-label) { color: #bdbdbd; }
+.wvideo-links { margin-top: 22px; border-top: 1px solid var(--dark-line); }
+.wvideo-links a { display: flex; justify-content: space-between; align-items: center; padding: 14px 2px; border-bottom: 1px solid var(--dark-line); font-weight: 500; transition: color .2s, padding .25s var(--ease); }
+.wvideo-links a i { font-style: normal; color: var(--blue-soft); }
+.wvideo-links a:hover { color: var(--blue-soft); padding-left: 8px; }
+.wvideo-player figcaption { margin-top: 12px; color: #cfcfcf; font-size: 0.92rem; display: flex; gap: 10px; align-items: center; }
+
+.worship-subhead { margin: clamp(64px, 8vw, 96px) 0 8px; }
+.worship-subhead h3 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 500; letter-spacing: -0.02em; }
+
+@media (max-width: 900px) {
+  .wvideo { grid-template-columns: 1fr; }
+  .wvideo-player { order: -1; }
+}
+
+/* ---------- 모바일: 표 → 3묶음 카드 ---------- */
+@media (max-width: 720px) {
+  .sched-wrap { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+  .sched, .sched tbody, .sched tr, .sched td, .sched th { display: block; width: 100%; }
+  .sched thead { display: none; }
+  .sched-group {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; margin-bottom: 12px;
+  }
+  .sched tbody + tbody tr:first-child > * { border-top: 0; }
+  .sched .sched-cat {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 16px 20px; border: 0; border-bottom: 1px solid var(--line);
+  }
+  .sched-group--sunday .sched-cat { background: var(--ink); color: #fff; border-bottom-color: var(--ink); }
+  .sched-group--sunday .cat-en { color: var(--blue-soft); }
+  .sched-group--weekday .sched-cat { background: var(--blue); color: #fff; border-bottom-color: var(--blue); }
+  .sched-group--weekday .cat-en { color: rgba(255,255,255,.75); }
+  .sched-group--next .sched-cat { background: var(--ivory); }
+  .cat-ko { order: -1; font-size: 1.18rem; }
+  .cat-en { margin: 0; font-size: 0.64rem; }
+  /* 한 줄 = 예배명 | 시간  /  장소 */
+  .sched tr {
+    display: grid; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 2px;
+    padding: 14px 20px; border-bottom: 1px solid var(--line);
+  }
+  .sched tr:last-child { border-bottom: 0; }
+  .sched tr:first-child { padding: 0; display: grid; grid-template-columns: 1fr auto; }
+  .sched tr:first-child .sched-cat { grid-column: 1 / -1; }
+  .sched tr:first-child td { }
+  .sched tr:first-child .s-name { padding: 14px 0 0 20px; }
+  .sched tr:first-child .s-time { padding: 14px 20px 0 0; }
+  .sched tr:first-child .s-place { padding: 0 20px 14px; }
+  .sched td { padding: 0; border: 0; }
+  .sched tbody tr:hover td { background: none; }
+  .s-name { font-size: 1.02rem; font-weight: 600; }
+  .s-time { text-align: right; font-size: 1rem; white-space: nowrap; }
+  .s-place { grid-column: 1 / -1; font-size: 0.88rem; color: var(--muted); }
+  .s-place::before { content: "장소 "; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; color: #9a9a9a; margin-right: 4px; }
+  .sched-note { border: 1px solid var(--line); border-radius: var(--radius); }
+}
+/* 랜딩 바: 라벨을 시간 위로 올려 두 묶음이 여유 있게 */
+@media (min-width: 641px) {
+  .times-group { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .times-group .times-list { width: 100%; }
+  .times-inner { padding-top: 22px; padding-bottom: 24px; }
+}
+/* 모바일 랜딩 바: 라벨은 한 줄 위로, 시간 3칸은 아래로 */
+@media (max-width: 640px) {
+  .times-group { flex-direction: column; align-items: stretch; gap: 6px; }
+  .times-group .times-label { width: auto; font-size: 0.64rem; letter-spacing: 0.16em; }
+  .times-group .times-list li { padding: 0 10px; }
+  .times-group .times-list li:first-child { padding-left: 0; }
+  .times-inner { gap: 12px; padding-top: 16px; padding-bottom: 18px; }
+  .landing-inner { padding-bottom: 260px; }
+}

@@ -98,7 +98,8 @@
     el.addEventListener("click", function play() {
       if (el.classList.contains("is-playing")) return;
       var iframe = document.createElement("iframe");
-      iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
+      var list = el.getAttribute("data-list");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1" + (list ? "&list=" + list : "");
       iframe.title = title;
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       iframe.allowFullscreen = true;

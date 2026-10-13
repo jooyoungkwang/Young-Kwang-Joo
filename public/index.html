@@ -72,15 +72,25 @@
         <h1 id="hero-title" class="landing-title">국제새명성교회</h1>
       </div>
 
-      <!-- 예배 시간 — 한눈에 -->
+      <!-- 예배 시간 — 한눈에 (변경 시 아래 '예배' 섹션의 시간표도 함께 수정) -->
       <div class="landing-times" id="times">
         <div class="container times-inner">
-          <p class="times-label">Sunday · 주일예배</p>
-          <ul class="times-list">
-            <li><span class="t-name">주일 1부</span><span class="t-time">10:00</span></li>
-            <li><span class="t-name">주일 2부</span><span class="t-time">11:30</span></li>
-            <li><span class="t-name">주일 저녁</span><span class="t-time">19:00</span></li>
-          </ul>
+          <div class="times-group">
+            <p class="times-label">Sunday · 주일예배</p>
+            <ul class="times-list">
+              <li><span class="t-name">주일 1부</span><span class="t-time">10:00</span></li>
+              <li><span class="t-name">주일 2부</span><span class="t-time">11:30</span></li>
+              <li><span class="t-name">주일 저녁</span><span class="t-time">19:00</span></li>
+            </ul>
+          </div>
+          <div class="times-group">
+            <p class="times-label">Weekday · 평일예배</p>
+            <ul class="times-list">
+              <li><span class="t-name">새벽기도 <em>2층</em></span><span class="t-time">06:00</span></li>
+              <li><span class="t-name">수요저녁</span><span class="t-time">20:00</span></li>
+              <li><span class="t-name">금요저녁</span><span class="t-time">20:00</span></li>
+            </ul>
+          </div>
           <a class="times-more" href="#worship">전체 예배 안내 →</a>
         </div>
       </div>
@@ -218,7 +228,7 @@
               <li><span>주일 저녁</span><span>저녁 7:00</span></li>
               <li><span>주일학교 · 청년부</span><span>오전 11:30</span></li>
             </ul>
-            <a class="card-link" href="#worship">평일 예배 보기 →</a>
+            <a class="card-link" href="#schedule">평일예배 · 다음세대 시간표 보기 →</a>
           </div>
 
           <!-- 예배장소 -->
@@ -328,8 +338,78 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Worship · 예배</p>
-          <h2 id="worship-title">일주일의 리듬, 다섯 가지 예배</h2>
+          <h2 id="worship-title">예배시간 안내</h2>
           <p class="lead">각자의 자리에서 복음을 누리는 시간입니다.</p>
+        </div>
+
+        <!--
+          예배시간표 — 표 하나로 데스크톱(표) / 모바일(주일예배 · 평일예배 · 다음세대 카드 3묶음)을 함께 그립니다.
+          시간·장소를 바꾸려면 아래 <td> 내용만 수정하세요. 행을 추가하면 같은 <tbody> 안에 <tr>을 넣고, 첫 칸의 rowspan 숫자를 늘립니다.
+          ※ 랜딩 하단 예배시간 바, '처음 오신 분' 예배시간 카드도 함께 확인
+        -->
+        <div class="sched-wrap reveal" id="schedule">
+          <table class="sched">
+            <caption class="sr-only">국제새명성교회 예배시간 및 장소</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">예배</th><th scope="col">시간</th><th scope="col">장소</th></tr>
+            </thead>
+
+            <tbody class="sched-group sched-group--sunday">
+              <tr>
+                <th scope="rowgroup" rowspan="3" class="sched-cat"><span class="cat-en">Sunday</span><span class="cat-ko">주일예배</span></th>
+                <td class="s-name">1부</td><td class="s-time">오전 10시</td><td class="s-place">3층 본당</td>
+              </tr>
+              <tr><td class="s-name">2부</td><td class="s-time">오전 11시 30분</td><td class="s-place">3층 본당</td></tr>
+              <tr><td class="s-name">주일저녁예배</td><td class="s-time">저녁 7시</td><td class="s-place">3층 본당</td></tr>
+            </tbody>
+
+            <tbody class="sched-group sched-group--weekday">
+              <tr>
+                <th scope="rowgroup" rowspan="4" class="sched-cat"><span class="cat-en">Weekday</span><span class="cat-ko">평일예배</span></th>
+                <td class="s-name">새벽기도</td><td class="s-time">월~금 오전 6시</td><td class="s-place">2층 중예배실</td>
+              </tr>
+              <tr><td class="s-name">토요새벽기도</td><td class="s-time">오전 7시</td><td class="s-place">2층 중예배실</td></tr>
+              <tr><td class="s-name">수요저녁예배</td><td class="s-time">오후 8시</td><td class="s-place">3층 본당</td></tr>
+              <tr><td class="s-name">금요저녁예배</td><td class="s-time">오후 8시</td><td class="s-place">3층 본당</td></tr>
+            </tbody>
+
+            <tbody class="sched-group sched-group--next">
+              <tr>
+                <th scope="rowgroup" rowspan="5" class="sched-cat"><span class="cat-en">Next Gen</span><span class="cat-ko">다음세대</span></th>
+                <td class="s-name">enLove(유아부)</td><td class="s-time">오전 11시 30분</td><td class="s-place">2층 유아부실</td>
+              </tr>
+              <tr><td class="s-name">enSeeds(유치부)</td><td class="s-time">오전 11시 30분</td><td class="s-place">2층 유치부실</td></tr>
+              <tr><td class="s-name">enKidz(초등부)</td><td class="s-time">오전 11시 30분</td><td class="s-place">2층 초등부실</td></tr>
+              <tr><td class="s-name">enTeenz(중고등부)</td><td class="s-time">오전 11시 30분</td><td class="s-place">2층 중예배실</td></tr>
+              <tr><td class="s-name">enYouth(청년부)</td><td class="s-time">오전 11시 30분</td><td class="s-place">3층 본당</td></tr>
+            </tbody>
+          </table>
+          <p class="sched-note">주소 · 경기도 평택시 고덕갈평10길 161 <a href="#newcomer">오시는 길 →</a></p>
+        </div>
+
+        <!-- 예배안내 영상 / 링크 -->
+        <div class="wvideo reveal" id="worship-videos">
+          <div class="wvideo-text">
+            <p class="mono-label">Watch · 예배 영상</p>
+            <h3>예배를 누리다</h3>
+            <p>모든 예배는 유튜브로 생중계되고, 지난 예배도 다시 보실 수 있습니다.</p>
+            <ul class="wvideo-links">
+              <li><a href="https://www.youtube.com/playlist?list=PLqrcjyA6YFDFy1RJvFgXNQGvgTSGzSqqB" target="_blank" rel="noopener"><span>주일낮예배</span><i aria-hidden="true">↗</i></a></li>
+              <li><a href="https://www.youtube.com/playlist?list=PLqrcjyA6YFDE6MSjPKGk1mCH5oN9PmXL3" target="_blank" rel="noopener"><span>수요저녁예배</span><i aria-hidden="true">↗</i></a></li>
+              <li><a href="https://www.youtube.com/playlist?list=PLqrcjyA6YFDGfM5VWwgXFLVPWwX2I3jBv" target="_blank" rel="noopener"><span>새벽기도</span><i aria-hidden="true">↗</i></a></li>
+              <li><a href="https://www.youtube.com/@saemyungsung_church_GD/streams" target="_blank" rel="noopener"><span>실시간 · 전체 예배</span><i aria-hidden="true">↗</i></a></li>
+            </ul>
+          </div>
+          <!-- 최신 주일예배: data-yt(영상 ID)만 바꾸면 교체. data-list 는 이어서 재생될 재생목록 -->
+          <figure class="wvideo-player">
+            <div class="yt" data-yt="aeYrHeNH93E" data-list="PLqrcjyA6YFDFy1RJvFgXNQGvgTSGzSqqB" data-title="주일예배 — 누가복음 7:44-50 '문전박대'"></div>
+            <figcaption><span class="caption-label">Latest</span> 주일예배 · 누가복음 7:44-50 '문전박대'</figcaption>
+          </figure>
+        </div>
+
+        <div class="worship-subhead">
+          <p class="mono-label">About each service</p>
+          <h3>예배 소개</h3>
         </div>
 
         <!--
@@ -349,7 +429,7 @@
             </div>
             <div class="worship-body">
               <div class="worship-head">
-                <h3>주일 낮예배</h3>
+                <h3>주일예배 1부 · 2부</h3>
                 <p class="worship-time">주일 10:00 · 11:30 <span>3층 본당 · 약 1시간</span></p>
               </div>
               <p>한 주를 여는 대표 예배입니다. 1부와 2부는 같은 말씀으로 드립니다.</p>
@@ -363,11 +443,11 @@
           <article class="worship-item reveal" id="worship-sunday-pm">
             <div class="worship-photo">
               <!-- 실제 사진: <img src="/static/images/worship-sunday-pm.jpg" alt="주일 저녁예배" loading="lazy"> 로 교체 -->
-              <span class="worship-photo-label">Photo — 주일 저녁예배</span>
+              <span class="worship-photo-label">Photo — 주일저녁예배</span>
             </div>
             <div class="worship-body">
               <div class="worship-head">
-                <h3>주일 저녁예배</h3>
+                <h3>주일저녁예배</h3>
                 <p class="worship-time">주일 19:00 <span>3층 본당 · 약 1시간 ~ 1시간 20분</span></p>
               </div>
               <p>찬양을 누리는 저녁 예배입니다. 부활절·성탄·추수감사절에는 온 교회가 함께하는 찬양 축제로 드립니다.</p>
@@ -381,11 +461,11 @@
           <article class="worship-item reveal" id="worship-wed">
             <div class="worship-photo">
               <!-- 실제 사진: <img src="/static/images/worship-wed.jpg" alt="수요 저녁예배" loading="lazy"> 로 교체 -->
-              <span class="worship-photo-label">Photo — 수요 저녁예배</span>
+              <span class="worship-photo-label">Photo — 수요저녁예배</span>
             </div>
             <div class="worship-body">
               <div class="worship-head">
-                <h3>수요 저녁예배</h3>
+                <h3>수요저녁예배</h3>
                 <p class="worship-time">수요일 20:00 <span>3층 본당 · 약 1시간</span></p>
               </div>
               <p>말씀을 깊이 파고드는 강해 예배입니다. 주영광 목사가 성경 한 권을 차근차근 풀어가는 연속 강해입니다.</p>
@@ -405,7 +485,7 @@
             <div class="worship-body">
               <div class="worship-head">
                 <h3>새벽기도</h3>
-                <p class="worship-time">월·수·목·금 06:00 <span>2층 중예배실 · 30~40분</span></p>
+                <p class="worship-time">월~금 06:00 · 토 07:00 <span>2층 중예배실 · 30~40분</span></p>
               </div>
               <p>하루를 말씀으로 여는 아침 예배입니다.</p>
               <div class="worship-series">
@@ -417,12 +497,12 @@
 
           <article class="worship-item reveal" id="worship-friday">
             <div class="worship-photo">
-              <!-- 실제 사진: <img src="/static/images/worship-friday.jpg" alt="금요 심야예배" loading="lazy"> 로 교체 -->
-              <span class="worship-photo-label">Photo — 금요 심야예배</span>
+              <!-- 실제 사진: <img src="/static/images/worship-friday.jpg" alt="금요저녁예배" loading="lazy"> 로 교체 -->
+              <span class="worship-photo-label">Photo — 금요저녁예배</span>
             </div>
             <div class="worship-body">
               <div class="worship-head">
-                <h3>금요 심야예배</h3>
+                <h3>금요저녁예배</h3>
                 <p class="worship-time">금요일 20:00 <span>3층 본당 · 약 1시간 ~ 1시간 10분</span></p>
               </div>
               <p>말씀과 기도로 한 주를 마무리하는 시간입니다.</p>
