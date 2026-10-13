@@ -44,13 +44,30 @@
     var src = bg.getAttribute("data-bg-src");
     var ytId = bg.getAttribute("data-bg-yt");
     var start = parseInt(bg.getAttribute("data-bg-start") || "0", 10) || 0;
-    if (src) {
+    var srcMobile = bg.getAttribute("data-bg-src-mobile");
+    if (srcMobile && window.matchMedia("(max-width: 720px)").matches) src = srcMobile;
+    // 데이터 절약 모드에서는 영상 대신 정지 이미지만
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (src && !saveData) {
       var v = document.createElement("video");
-      v.src = src; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
-      v.setAttribute("playsinline", ""); v.setAttribute("muted", "");
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+      v.setAttribute("preload", "auto"); v.setAttribute("disablepictureinpicture", ""); v.tabIndex = -1;
+      v.poster = "/static/images/hero-poster.jpg";
+      v.src = src;
       v.addEventListener("playing", function () { bg.classList.add("is-ready"); });
       bg.appendChild(v);
-      v.play && v.play().catch(function () {});
+      var tryPlay = function () { var p = v.play && v.play(); if (p && p.catch) p.catch(function () {}); };
+      tryPlay();
+      // 일부 모바일에서 첫 터치 후에만 재생되는 경우 대비
+      window.addEventListener("touchstart", tryPlay, { once: true, passive: true });
+      // 화면 밖이면 일시정지 → 배터리·데이터 절약
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) tryPlay(); else v.pause(); });
+        }).observe(bg);
+      }
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) tryPlay(); });
     } else if (ytId) {
       var f = document.createElement("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + ytId +

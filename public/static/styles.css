@@ -907,3 +907,29 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
   .times-inner { gap: 12px; padding-top: 16px; padding-bottom: 18px; }
   .landing-inner { padding-bottom: 260px; }
 }
+
+/* ============================================================
+   담임목사 소개 (고유 컨텐츠 위)
+   ============================================================ */
+.pastor-section { background: var(--ivory); }
+.pastor-grid { display: grid; grid-template-columns: minmax(260px, 0.8fr) 1.2fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
+.pastor-photo { position: sticky; top: calc(var(--header-h) + 24px); border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; background: #ddd; }
+.pastor-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.pastor-body h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin: 10px 0 14px; }
+.pastor-lead { font-size: clamp(1.08rem, 1.6vw, 1.25rem); color: #3d3d3d; max-width: 34em; }
+.pastor-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+.pastor-list li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.96rem; color: #2e2e2e; }
+.pastor-list li:last-child { border-bottom: 0; }
+.pastor-works { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+.pastor-works .tag-list { margin-top: 4px; }
+.pastor-works .tag-list li { background: var(--white); }
+.pastor-songs { margin-top: 16px; color: var(--muted); font-size: 0.92rem; }
+.pastor-cta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 32px; }
+@media (max-width: 900px) {
+  .pastor-grid { grid-template-columns: 1fr; }
+  .pastor-photo { position: static; max-width: 360px; aspect-ratio: 1 / 1; }
+}
+@media (max-width: 640px) {
+  .pastor-cols { grid-template-columns: 1fr; gap: 20px; }
+  .pastor-photo { max-width: 280px; aspect-ratio: 4 / 5; }
+}
