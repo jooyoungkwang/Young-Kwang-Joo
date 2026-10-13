@@ -9,9 +9,10 @@
 - `src/index.tsx` — Hono (Cloudflare Pages). 모든 경로에서 index.html 서빙, `/api/health`
 
 ## 섹션 순서
-헤더 → 히어로(WATCH NOW · 샬롬나잇 20th) → 티커 → 영상(6개 + 재생목록 4개) → 처음 오시는 분(예배 시간 · Welcome SMS · 오시는 길 지도) → 예배 안내(5개) → 오리지널 → 샬롬나잇 → 교회 소개(Values 01–03) → 온라인 → 푸터
+헤더 → 랜딩(배경 영상 · "복음을 누리다" · 국제새명성교회 · 주일 예배시간 바) → 영상(대표 1개 + 6개 + 재생목록 4개) → 처음 오시는 분(예배 시간 · Welcome SMS · 오시는 길 지도) → 예배 안내(5개) → 오리지널 → 샬롬나잇 → 교회 소개(Values 01–03) → 온라인 → 푸터
 
 ## 콘텐츠 수정 방법
+- **랜딩 배경 영상**: `#landingBg` 의 `data-bg-yt`(유튜브 ID) 변경, 또는 `public/static/video/hero.mp4` 를 넣고 `data-bg-src="/static/video/hero.mp4"` 추가 (mp4가 우선)
 - **유튜브 영상 교체**: `<div class="yt" data-yt="영상ID" data-title="제목">` 의 값만 바꾸면 됩니다 (썸네일 자동).
 - **예배 사진**: `public/static/images/worship-sunday-am.jpg` 등 5개 파일을 넣고 각 `.worship-photo` 안 플레이스홀더를 `<img>`로 교체 (HTML 주석 참고). 스톡/AI 인물 사진은 사용하지 않습니다.
 - **로고**: 헤더 `.brand` 안의 span을 `<img>`로 교체.
