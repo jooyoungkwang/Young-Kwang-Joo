@@ -1146,3 +1146,8 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 .intro-facts-inline dd { font-weight: 500; }
 .welcome-grid { grid-template-columns: 1fr 1fr; }
 @media (max-width: 640px) { .welcome-grid { grid-template-columns: 1fr; } }
+
+/* 텍스트 스크롤 애니메이션 */
+.tx-rise { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.tx-rise.tx-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .tx-rise { opacity: 1; transform: none; transition: none; } }

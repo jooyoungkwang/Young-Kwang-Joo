@@ -412,3 +412,71 @@
   sel.addEventListener("change", function () { render(+sel.value); });
   render(0);
 })();
+
+/* ---------- 교회 역사: Notion 캘린더 자동 반영 (/api/history, 주 1회 갱신) ---------- */
+(function () {
+  var col = document.getElementById("history");
+  if (!col || !window.fetch) return;
+  var topList = col.querySelector(":scope > .hist-list");
+  var moreList = col.querySelector(".hist-more .hist-list");
+  if (!topList || !moreList) return;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  fetch("/api/history").then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+    if (!data || !data.items || !data.items.length) return;
+    var existing = {};
+    col.querySelectorAll(".hist-list time").forEach(function (t) { existing[t.textContent.trim().slice(0, 10)] = true; });
+    var frag = document.createDocumentFragment();
+    data.items.forEach(function (it) {
+      if (existing[it.label.slice(0, 10)]) return;
+      var li = document.createElement("li");
+      li.className = "hist-auto";
+      li.innerHTML = "<time>" + esc(it.label) + "</time><p>" + esc(it.text) + "</p>";
+      frag.appendChild(li);
+    });
+    topList.insertBefore(frag, topList.firstChild);
+    // 위 목록은 최근 4개만, 나머지는 '전체 보기'로
+    while (topList.children.length > 4) {
+      var moved = topList.lastElementChild;
+      moved.classList.add("tx-in");
+      moreList.insertBefore(moved, moreList.firstChild);
+    }
+    topList.querySelectorAll(".hist-auto").forEach(function (li) { li.classList.add("tx-rise"); requestAnimationFrame(function () { li.classList.add("tx-in"); }); });
+  }).catch(function () {});
+})();
+
+/* ---------- 텍스트 스크롤 애니메이션 (제목·라벨·본문이 살짝 떠오르며 나타남) ---------- */
+(function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+  var sel = [
+    "main .section-head > *",
+    ".pastor-body > *",
+    ".wvideo-text > *",
+    ".orig-meta > *",
+    ".orig-media-body > *",
+    ".intro-head > *",
+    ".intro-block > .card-num", ".intro-block > .intro-title", ".intro-block > .intro-desc",
+    ".nf-col > .card-num", ".nf-col > .intro-title", ".nf-steps > li",
+    ".hist-col > .card-num", ".hist-col > .intro-title", ".hist-col > .hist-list > li",
+    ".info-card > *", ".contact-text > *",
+    ".care-main .care-tile",
+    ".bulletin-date"
+  ].join(",");
+  var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function (el) {
+    return !el.closest(".landing") && !el.closest("#hero-section") && !el.classList.contains("reveal") && !el.closest(".reveal");
+  });
+  // 같은 부모 안에서는 순서대로 조금씩 늦게
+  var counter = new Map();
+  els.forEach(function (el) {
+    var p = el.parentElement, n = counter.get(p) || 0;
+    counter.set(p, n + 1);
+    el.classList.add("tx-rise");
+    el.style.transitionDelay = Math.min(n * 70, 420) + "ms";
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("tx-in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+  els.forEach(function (el) { io.observe(el); });
+})();
