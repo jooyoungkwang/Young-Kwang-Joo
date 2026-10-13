@@ -2,7 +2,7 @@
  * 교회 역사 자동 반영 — Notion 캘린더(공개 페이지)에서 지난 행사를 읽어 옵니다.
  *
  * - 정적 연혁(index.html)의 마지막 날짜(LAST_STATIC_DATE) 이후 ~ 오늘까지의 일정만 가져옵니다.
- * - 결과는 7일 동안 캐시 → 일주일에 한 번 새로 읽습니다. (크론 없이, 첫 방문 시 갱신)
+ * - 매주 토요일 오전 6시(KST)에 캐시가 바뀌어, 그 뒤 첫 방문 때 Notion 에서 새로 읽습니다.
  * - Notion 연결이 실패하면 빈 목록을 돌려주고, 사이트는 정적 연혁만 보여 줍니다.
  *
  * 규칙을 바꾸려면 아래 INCLUDE_TYPES / EXCLUDE_TITLE / EXCLUDE_DATES 만 고치면 됩니다.
@@ -26,7 +26,23 @@ const EXCLUDE_TITLE = [/^새벽기도/, /^주일낮/, /^주일저녁예배/, /^�
 /** 특정 날짜를 통째로 빼고 싶을 때 'YYYY-MM-DD' 추가 */
 const EXCLUDE_DATES: string[] = []
 
-export const CACHE_TTL = 60 * 60 * 24 * 7 // 7일
+export const CACHE_TTL = 60 * 60 * 24 * 7 // 최대 7일
+
+/** 갱신 시각: 매주 토요일 오전 6시 (한국시간) */
+const REFRESH_DOW = 6 // 0=일 … 6=토
+const REFRESH_HOUR = 6
+
+/** 가장 최근 '토요일 06:00 KST' 시각(UTC ms)과 다음 갱신까지 남은 초 */
+export function refreshWindow(now = Date.now()) {
+  const kst = new Date(now + 9 * 3600 * 1000) // KST 를 UTC 필드로 다룸
+  const last = new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate(), REFRESH_HOUR))
+  let back = (kst.getUTCDay() - REFRESH_DOW + 7) % 7
+  if (back === 0 && kst.getUTCHours() < REFRESH_HOUR) back = 7
+  last.setUTCDate(last.getUTCDate() - back)
+  const lastUtc = last.getTime() - 9 * 3600 * 1000
+  const nextUtc = lastUtc + 7 * 24 * 3600 * 1000
+  return { id: new Date(lastUtc + 9 * 3600 * 1000).toISOString().slice(0, 10), secondsLeft: Math.max(60, Math.floor((nextUtc - now) / 1000)) }
+}
 
 type Row = { date: string; end?: string; title: string; types: string[]; note: string }
 export type HistoryItem = { date: string; label: string; text: string }
