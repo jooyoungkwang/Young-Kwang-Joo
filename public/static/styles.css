@@ -483,3 +483,145 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
   .scroll-cue { display: none; }
   .feature-caption { font-size: 1rem; }
 }
+
+/* ============================================================
+   v3 — 고유 컨텐츠 / 처음 오신 분 / 돌봄 / 영상(다크)
+   ============================================================ */
+.section-dark h2 { color: #fff; }
+.section-dark .mono-label { color: #8e8e8e; }
+
+/* ---------- 고유 컨텐츠 ---------- */
+.orig-block {
+  display: grid; grid-template-columns: 300px 1fr; gap: clamp(28px, 4vw, 56px); align-items: start;
+  padding: 44px 0 64px; border-top: 1px solid var(--dark-line);
+}
+.orig-meta h3, .orig-media-body h3 { color: #fff; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500; letter-spacing: -0.02em; margin-bottom: 12px; }
+.orig-meta > p:not(.card-num) { color: #b5b5b5; }
+.section-dark .card-num { color: var(--blue-soft); margin-bottom: 18px; }
+.slider-nav { display: flex; align-items: center; gap: 14px; margin-top: 30px; }
+.slider-btn {
+  width: 46px; height: 46px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35);
+  background: transparent; color: #fff; cursor: pointer; font-size: 1.05rem;
+  transition: background .2s, border-color .2s;
+}
+.slider-btn:hover { background: var(--blue); border-color: var(--blue); }
+.slider-btn:disabled { opacity: .3; cursor: default; background: transparent; border-color: rgba(255,255,255,.35); }
+.slider-count { margin: 0; color: #8e8e8e; }
+.slider-count b { color: #fff; font-weight: 500; }
+
+.slider { overflow: hidden; outline: none; }
+.slider-track {
+  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; padding-bottom: 4px;
+}
+.slider-track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 clamp(200px, 24vw, 260px); scroll-snap-align: start; }
+.book-cover {
+  aspect-ratio: 5 / 7; border-radius: 10px; overflow: hidden; background: #1d1d1d;
+  box-shadow: 0 20px 50px rgba(0,0,0,.45); transition: transform .4s var(--ease);
+}
+.slide:hover .book-cover { transform: translateY(-6px); }
+.book-cover img { width: 100%; height: 100%; object-fit: cover; }
+.book-cover--text {
+  display: flex; align-items: flex-end; padding: 26px 22px;
+  background: linear-gradient(160deg, #0b1d33 0%, var(--blue) 140%);
+  position: relative;
+}
+.book-cover--text::before {
+  content: "✦ 국제새명성교회"; position: absolute; top: 20px; left: 22px;
+  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.18em; color: var(--blue-soft);
+}
+.book-cover--text span { color: #fff; font-size: 1.55rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+.book-title { color: #fff; font-weight: 500; margin-top: 16px; }
+.book-sub { color: #8e8e8e; font-size: 0.88rem; }
+
+.orig-media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding-top: 56px; border-top: 1px solid var(--dark-line); }
+.orig-media { display: flex; flex-direction: column; }
+.orig-media-body { padding-top: 26px; display: flex; flex-direction: column; flex: 1; }
+.orig-media-body .card-num { margin-bottom: 10px; }
+.orig-media-body > p:not(.card-num) { color: #b5b5b5; }
+.orig-tagline { color: #fff !important; font-weight: 500; margin-bottom: 10px; }
+.orig-guests { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; color: #8e8e8e !important; margin-top: 12px; }
+.orig-media-body .btn { align-self: flex-start; margin-top: auto; }
+.orig-media-body > p + .btn { margin-top: 24px; }
+.poster { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; }
+.poster img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.poster:hover img { transform: scale(1.04); }
+.poster:hover .yt-play { background: var(--blue); border-color: var(--blue); }
+
+/* ---------- 처음 오신 분 ---------- */
+#newcomer h2 { font-size: clamp(2rem, 5vw, 3.6rem); }
+.br-mob { display: none; }
+.welcome-grid { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 20px; }
+.info-card { display: flex; flex-direction: column; }
+.info-card .card-link { margin-top: auto; padding-top: 18px; color: var(--blue); font-weight: 500; font-size: 0.93rem; }
+.place-list { margin: 16px 0 4px; }
+.place-list li { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.96rem; }
+.place-list li:last-child { border-bottom: 0; }
+.place-list span { font-family: var(--mono); color: var(--blue); min-width: 32px; }
+.info-card .map-links { margin-top: auto; padding-top: 18px; }
+.info-card--preview .yt { margin: 14px 0 18px; border-radius: 10px; }
+.preview-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.map-embed--wide { margin-top: 20px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); height: 320px; }
+.map-embed--wide iframe { width: 100%; height: 100%; border: 0; display: block; filter: grayscale(1) contrast(1.05); }
+
+/* ---------- 교회 소개 (목사 프로필) ---------- */
+.pastor { display: flex; gap: 20px; align-items: center; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+.pastor img { width: 96px; height: 96px; border-radius: 999px; object-fit: cover; object-position: top; flex-shrink: 0; }
+.pastor .mono-label { margin-bottom: 4px; }
+.pastor-name { font-size: 1.25rem; font-weight: 500; }
+.pastor .muted { font-size: 0.86rem; line-height: 1.6; margin-top: 4px; }
+
+/* ---------- 예배 (아이보리 배경에서 사진 자리) ---------- */
+.section-alt .worship-item, .section-alt .worship-item:last-child { border-color: var(--line); }
+
+/* ---------- 돌봄 ---------- */
+.care-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.care-card {
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 28px 26px 32px; display: flex; flex-direction: column;
+  transition: transform .3s var(--ease), border-color .3s;
+}
+.care-card:hover { transform: translateY(-4px); border-color: var(--blue); }
+.care-card .card-num { margin-bottom: 14px; }
+.care-card h3 { font-size: 1.4rem; font-weight: 500; margin-bottom: 10px; }
+.care-card p:not(.card-num) { color: #4a4a4a; font-size: 0.96rem; }
+.care-card:first-child { background: var(--ink); border-color: var(--ink); justify-content: flex-end; }
+.care-card:first-child h3 { color: #fff; }
+.care-card:first-child p:not(.card-num) { color: #bdbdbd; }
+.care-card:first-child .card-num { color: var(--blue-soft); }
+.care-card:first-child .tag-list li { background: transparent; border-color: var(--dark-line); color: #e6e6e6; }
+.care-photo { aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; margin: -10px -12px 22px; background: var(--ivory); }
+.care-photo img { width: 100%; height: 100%; object-fit: cover; }
+.care-photo--duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.care-depts { display: flex; flex-wrap: wrap; gap: 0; margin-top: 28px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.care-depts li { flex: 1 1 0; padding: 20px 22px; border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 140px; }
+.care-depts li:first-child { border-left: 0; }
+.care-depts b { font-weight: 600; font-size: 1.1rem; letter-spacing: -0.01em; color: var(--blue); }
+.care-depts span { font-size: 0.86rem; color: var(--muted); }
+
+/* ---------- 영상 (다크) ---------- */
+#videos .video-title, #videos .feature-caption { color: #f2f2f2; }
+#videos .playlist-links { border-top-color: var(--dark-line); }
+#videos .playlist-btns a { border-color: rgba(255,255,255,.4); color: #fff; }
+#videos .playlist-btns a:hover, #videos .playlist-btns .pl-primary { background: var(--blue); border-color: var(--blue); }
+#videos .playlist-btns .pl-primary:hover { background: var(--blue-deep); }
+
+/* ---------- v3 반응형 ---------- */
+@media (max-width: 1080px) {
+  .welcome-grid { grid-template-columns: 1fr 1fr; }
+  .info-card--preview { grid-column: span 2; }
+  .care-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .orig-block { grid-template-columns: 1fr; }
+  .orig-media-grid { grid-template-columns: 1fr; gap: 56px; }
+}
+@media (max-width: 640px) {
+  .br-mob { display: inline; }
+  .welcome-grid, .care-grid { grid-template-columns: 1fr; }
+  .info-card--preview { grid-column: auto; }
+  .slide { flex-basis: 64vw; }
+  .care-depts li { flex: 1 1 50%; border-left: 0; border-top: 1px solid var(--line); }
+  .map-embed--wide { height: 260px; }
+}

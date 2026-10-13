@@ -107,6 +107,63 @@
     });
   });
 
+  /* ---------- 교재 슬라이드 ----------
+     좌우 버튼 / 손가락 스와이프 / 키보드(←→) 로 넘김. 5초마다 자동으로 넘어가며, 사용자가 만지면 멈춥니다. */
+  var slider = document.getElementById("bookSlider");
+  if (slider) {
+    var track = slider.querySelector(".slider-track");
+    var slides = track.querySelectorAll(".slide");
+    var nowEl = document.getElementById("slideNow");
+    var totalEl = document.getElementById("slideTotal");
+    var btns = document.querySelectorAll(".slider-btn");
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    totalEl.textContent = pad(slides.length);
+
+    var currentIndex = function () {
+      var x = track.scrollLeft, best = 0, bestD = Infinity;
+      slides.forEach(function (s, i) {
+        var d = Math.abs(s.offsetLeft - track.offsetLeft - x);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      return best;
+    };
+    var atEnd = function () { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; };
+    var update = function () {
+      var i = atEnd() ? slides.length - 1 : currentIndex();
+      nowEl.textContent = pad(i + 1);
+      btns[0].disabled = track.scrollLeft <= 4;
+      btns[1].disabled = atEnd();
+    };
+    var go = function (dir) {
+      var i = currentIndex() + dir;
+      if (dir > 0 && atEnd()) i = 0;                 // 끝에서 다음 → 처음으로
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: "smooth" });
+    };
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () { stopAuto(); go(parseInt(b.getAttribute("data-dir"), 10)); });
+    });
+    slider.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { stopAuto(); go(1); }
+      if (e.key === "ArrowLeft") { stopAuto(); go(-1); }
+    });
+    track.addEventListener("scroll", function () { window.requestAnimationFrame(update); }, { passive: true });
+    track.addEventListener("pointerdown", function () { stopAuto(); });
+    track.addEventListener("touchstart", function () { stopAuto(); }, { passive: true });
+
+    var auto = null;
+    function stopAuto() { if (auto) { clearInterval(auto); auto = null; } }
+    if (!reduceMotion) {
+      auto = setInterval(function () {
+        var r = slider.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) {   // 화면에 보일 때만
+          if (atEnd()) track.scrollTo({ left: 0, behavior: "smooth" }); else go(1);
+        }
+      }, 5000);
+    }
+    update();
+  }
+
   /* ---------- 스크롤 리빌 애니메이션 ---------- */
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
