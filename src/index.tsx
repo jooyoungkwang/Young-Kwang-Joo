@@ -1,12 +1,17 @@
 import { Hono } from 'hono'
-import { renderer } from './renderer'
 
-const app = new Hono()
+type Bindings = { ASSETS: Fetcher }
 
-app.use(renderer)
+const app = new Hono<{ Bindings: Bindings }>()
 
-app.get('/', (c) => {
-  return c.render(<h1>Hello!</h1>)
+// 헬스 체크
+app.get('/api/health', (c) => c.json({ ok: true }))
+
+// 원페이지 홈페이지: public/index.html 정적 파일을 그대로 서빙
+app.get('*', async (c) => {
+  const url = new URL(c.req.url)
+  url.pathname = '/'
+  return c.env.ASSETS.fetch(new Request(url.toString(), c.req.raw))
 })
 
 export default app
