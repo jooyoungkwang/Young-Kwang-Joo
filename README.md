@@ -49,3 +49,9 @@ pm2 start ecosystem.config.cjs   # http://localhost:3000
 ## 배포
 - 플랫폼: Cloudflare Pages (Hono) — 아직 배포 전
 - 최종 수정: 2026-10-13
+
+
+## 교회 소개 섹션 (#about) — smschurch.net 소개 페이지 통합 (2026-10-13)
+- 소개 첫 화면(교회명 · EST. 2024 · 평택 고덕 · 전화) → 01 우리는 복음을 누립니다(E·S·C) → 02 김다정 전도사 → 03 동역자 8인(56px 원형 사진 목록) → 04 시설안내(#facilities, 공간 영상 2rfhpQQ2nYo + 시설 10곳) → 05 새가족 안내 6단계(심방/새가족반 신청 링크) · 06 연혁(최근 4개 + 전체 보기 펼침)
+- 담임목사는 위쪽 #pastor 섹션(Lead Pastor)에 그대로 둠 — 중복 없음
+- 사진: /static/images/coworker-*.jpg, facility-*.jpg (이전 사이트 원본을 축소·최적화)
