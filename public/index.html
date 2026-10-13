@@ -50,39 +50,43 @@
   <main id="main">
     <div id="top"></div>
 
-    <!-- ======================= 히어로 (WATCH NOW) ======================= -->
-    <section class="hero" id="hero-section" aria-labelledby="hero-title">
-      <div class="container hero-inner">
-        <p class="eyebrow">Watch now · 최신 영상</p>
-        <h1 id="hero-title">복음을 누리는 교회</h1>
-        <p class="hero-sub">평택 고덕국제신도시 · 국제새명성교회</p>
+    <!-- ======================= 랜딩 (배경 영상) ======================= -->
+    <!--
+      배경 영상 교체 방법 (둘 중 하나):
+      A) 유튜브 영상 사용 (현재 방식): 아래 data-bg-yt 값을 원하는 유튜브 영상 ID로 바꿉니다.
+         · 소리 없이 자동 반복 재생됩니다. 원하는 구간만 쓰려면 data-bg-start="초" 를 지정하세요.
+      B) 직접 만든 영상 파일 사용 (권장 · 가장 깔끔): public/static/video/hero.mp4 파일을 넣고
+         data-bg-src="/static/video/hero.mp4" 를 추가하면 유튜브 대신 이 파일이 재생됩니다.
+         · 권장: 10~30초, 1920x1080, 5MB 이하, 소리 없음
+    -->
+    <section class="landing" id="hero-section" aria-labelledby="hero-title">
+      <div class="landing-bg" id="landingBg"
+           data-bg-yt="djk1IZnIEBk"
+           data-bg-start="0"
+           style="background-image:url('https://i.ytimg.com/vi/djk1IZnIEBk/maxresdefault.jpg')"
+           aria-hidden="true"></div>
+      <div class="landing-shade" aria-hidden="true"></div>
 
-        <!--
-          유튜브 영상 교체 방법: data-yt 값을 영상 ID로, data-title 을 제목으로 바꾸면 됩니다.
-          (썸네일을 먼저 보여주고, 클릭하면 영상이 재생됩니다)
-        -->
-        <figure class="hero-video">
-          <div class="yt" data-yt="EwWh8K8dog4" data-title="샬롬나잇 20th — 종리스찬"></div>
-          <figcaption class="hero-caption">
-            <span class="caption-label">Latest</span>
-            샬롬나잇 20th — 종리스찬
-          </figcaption>
-        </figure>
+      <div class="container landing-inner">
+        <p class="landing-motto">복음을 누리다</p>
+        <h1 id="hero-title" class="landing-title">국제새명성교회</h1>
+      </div>
 
-        <div class="hero-cta">
-          <a href="#worship" class="btn btn-light">예배 안내</a>
-          <a href="#newcomer" class="btn btn-ghost">처음 오시는 분</a>
+      <!-- 예배 시간 — 한눈에 -->
+      <div class="landing-times" id="times">
+        <div class="container times-inner">
+          <p class="times-label">Sunday · 주일예배</p>
+          <ul class="times-list">
+            <li><span class="t-name">주일 1부</span><span class="t-time">10:00</span></li>
+            <li><span class="t-name">주일 2부</span><span class="t-time">11:30</span></li>
+            <li><span class="t-name">주일 저녁</span><span class="t-time">19:00</span></li>
+          </ul>
+          <a class="times-more" href="#worship">전체 예배 안내 →</a>
         </div>
       </div>
-    </section>
 
-    <!-- ======================= 티커 (무한 스크롤 배너) ======================= -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>복음을 누리는 교회 <i class="dot">✦</i></span><span>새명성교회의 오리지널 <i class="dot">✦</i></span><span>교회록스 <i class="dot">✦</i></span><span>런조이 <i class="dot">✦</i></span><span>샬롬나잇 <i class="dot">✦</i></span><span>주일 10:00 · 11:30 <i class="dot">✦</i></span>
-        <span>복음을 누리는 교회 <i class="dot">✦</i></span><span>새명성교회의 오리지널 <i class="dot">✦</i></span><span>교회록스 <i class="dot">✦</i></span><span>런조이 <i class="dot">✦</i></span><span>샬롬나잇 <i class="dot">✦</i></span><span>주일 10:00 · 11:30 <i class="dot">✦</i></span>
-      </div>
-    </div>
+      <a class="scroll-cue" href="#videos" aria-label="영상으로 이동"><span></span></a>
+    </section>
 
     <!-- ======================= 영상 ======================= -->
     <section class="section" id="videos" aria-labelledby="videos-title">
@@ -92,6 +96,15 @@
           <h2 id="videos-title">영상으로 먼저 만나보세요</h2>
           <p class="lead">말보다 영상이 빠릅니다.</p>
         </div>
+
+        <!-- 대표 영상 (최신) — data-yt 값만 바꾸면 교체됩니다 -->
+        <figure class="video-feature reveal">
+          <div class="yt" data-yt="EwWh8K8dog4" data-title="샬롬나잇 20th — 종리스찬"></div>
+          <figcaption class="feature-caption">
+            <span class="caption-label">Latest</span>
+            <span>샬롬나잇 20th — 종리스찬</span>
+          </figcaption>
+        </figure>
 
         <div class="video-grid">
           <article class="video-card reveal">

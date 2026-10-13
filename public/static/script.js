@@ -34,6 +34,39 @@
     if (e.key === "Escape") setMenu(false);
   });
 
+  /* ---------- 랜딩 배경 영상 ----------
+     data-bg-src (mp4 파일) 가 있으면 <video>, 없으면 data-bg-yt (유튜브) 를 음소거·반복 재생.
+     영상이 준비되기 전까지는 썸네일(background-image)이 보이고, 준비되면 부드럽게 전환됩니다.
+     '동작 줄이기' 설정 사용자에게는 영상 대신 정지 이미지만 보여줍니다. */
+  var bg = document.getElementById("landingBg");
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (bg && !reduceMotion) {
+    var src = bg.getAttribute("data-bg-src");
+    var ytId = bg.getAttribute("data-bg-yt");
+    var start = parseInt(bg.getAttribute("data-bg-start") || "0", 10) || 0;
+    if (src) {
+      var v = document.createElement("video");
+      v.src = src; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute("playsinline", ""); v.setAttribute("muted", "");
+      v.addEventListener("playing", function () { bg.classList.add("is-ready"); });
+      bg.appendChild(v);
+      v.play && v.play().catch(function () {});
+    } else if (ytId) {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + ytId +
+        "?autoplay=1&mute=1&controls=0&loop=1&playlist=" + ytId +
+        "&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&start=" + start;
+      f.title = "배경 영상"; f.tabIndex = -1;
+      f.setAttribute("aria-hidden", "true");
+      f.allow = "autoplay; encrypted-media";
+      // 유튜브 로딩 화면이 보이지 않도록 조금 기다렸다가 노출
+      f.addEventListener("load", function () {
+        setTimeout(function () { bg.classList.add("is-ready"); }, 1800);
+      });
+      bg.appendChild(f);
+    }
+  }
+
   /* ---------- 유튜브 파사드 ----------
      <div class="yt" data-yt="영상ID" data-title="제목"></div>
      → 썸네일 + 재생 버튼을 먼저 그리고, 클릭하면 iframe으로 교체 (페이지가 가벼워짐) */

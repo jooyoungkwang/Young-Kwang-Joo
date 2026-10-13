@@ -133,39 +133,94 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
 .nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; margin-right: -8px; }
 .nav-toggle span { display: block; width: 24px; height: 1.5px; background: #fff; margin: 6px 0; transition: .3s; }
 
-/* ---------- 히어로 (다크 시네마틱 + 영상 우선) ---------- */
-.hero {
-  padding: calc(var(--header-h) + clamp(64px, 9vw, 110px)) 0 clamp(80px, 10vw, 120px);
-  text-align: center; position: relative; overflow: hidden;
-  background: var(--dark); color: #fff;
+/* ---------- 랜딩 (풀스크린 배경 영상) ---------- */
+.landing {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  overflow: hidden; background: var(--dark) center / cover no-repeat; color: #fff;
 }
-.hero::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
+.landing-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: var(--dark) center / cover no-repeat;
+  transform: scale(1.02);
+}
+/* 배경 영상: 화면을 꽉 채우도록 16:9 비율 유지하며 덮기 */
+.landing-bg iframe, .landing-bg video {
+  position: absolute; top: 50%; left: 50%; border: 0; pointer-events: none;
+  width: 100vw; height: 56.25vw; min-height: 100%; min-width: 177.78vh;
+  transform: translate(-50%, -50%);
+  opacity: 0; transition: opacity 1.2s ease;
+}
+.landing-bg video { width: 100%; height: 100%; min-width: 0; object-fit: cover; }
+.landing-bg.is-ready iframe, .landing-bg.is-ready video { opacity: 1; }
+.landing-shade {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(3,90,172,.55), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(3,90,172,.22), transparent 70%);
+    linear-gradient(to bottom, rgba(17,17,17,.55) 0%, rgba(17,17,17,.25) 40%, rgba(17,17,17,.55) 75%, rgba(17,17,17,.95) 100%),
+    radial-gradient(ellipse 80% 60% at 50% 50%, rgba(3,90,172,.18), transparent 70%);
 }
-/* 필름 그레인 질감 */
-.hero::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.landing-inner {
+  position: relative; z-index: 2; width: 100%; text-align: center;
+  padding-top: var(--header-h); padding-bottom: 180px;
 }
-.hero-inner { position: relative; z-index: 1; }
-.hero .eyebrow { color: var(--blue-soft); margin-bottom: 20px; }
-.hero .eyebrow::before { content: "● "; color: #fff; animation: blink 1.6s infinite; }
-@keyframes blink { 50% { opacity: .25; } }
-.hero-sub { font-size: clamp(1rem, 1.6vw, 1.18rem); color: #b9c6d6; margin: 20px 0 clamp(40px, 6vw, 60px); }
-.hero-video { max-width: 980px; margin: 0 auto 28px; }
-.hero-video .yt { box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
-.hero-caption {
-  display: flex; align-items: center; justify-content: center; gap: 12px;
-  margin-top: 18px; color: #cfcfcf; font-size: 0.95rem;
+.landing-motto {
+  font-size: clamp(1.15rem, 2.4vw, 1.75rem); font-weight: 500; letter-spacing: 0.04em;
+  color: rgba(255,255,255,.9); margin-bottom: clamp(10px, 1.6vw, 20px);
+  animation: rise 1s var(--ease) .2s both;
 }
+.landing-title {
+  font-size: clamp(3rem, 11vw, 9.5rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.04em;
+  text-shadow: 0 6px 40px rgba(0,0,0,.35);
+  animation: rise 1.1s var(--ease) .35s both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* 예배 시간 바 — 랜딩 하단에 한눈에 */
+.landing-times {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  border-top: 1px solid rgba(255,255,255,.14);
+  background: rgba(17,17,17,.35); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  animation: rise 1s var(--ease) .6s both;
+}
+.times-inner { display: flex; align-items: center; gap: clamp(20px, 4vw, 56px); padding-top: 26px; padding-bottom: 26px; }
+.times-label {
+  font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--blue-soft); white-space: nowrap;
+}
+.times-list { display: flex; flex: 1; gap: 0; }
+.times-list li {
+  flex: 1; display: flex; flex-direction: column; gap: 2px;
+  padding: 0 clamp(16px, 3vw, 36px); border-left: 1px solid rgba(255,255,255,.16);
+}
+.t-name { font-size: 0.92rem; color: rgba(255,255,255,.72); }
+.t-time { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.times-more {
+  white-space: nowrap; font-size: 0.9rem; font-weight: 500;
+  border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 10px 20px;
+  transition: background .2s, border-color .2s;
+}
+.times-more:hover { background: #fff; color: var(--ink); border-color: #fff; }
+
+.scroll-cue {
+  position: absolute; left: 50%; bottom: 128px; z-index: 2; transform: translateX(-50%);
+  width: 26px; height: 42px; border: 1px solid rgba(255,255,255,.5); border-radius: 999px;
+}
+.scroll-cue span {
+  position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px;
+  background: #fff; border-radius: 2px; animation: cue 1.8s infinite;
+}
+@keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+
+/* 랜딩 위에서는 헤더를 투명하게 */
+.site-header:not(.scrolled) { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* 대표 영상 + 캡션 */
 .caption-label {
   font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
-  border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 3px 10px;
+  border: 1px solid currentColor; border-radius: 999px; padding: 3px 10px; opacity: .7;
 }
-.hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
+.video-feature { margin-bottom: 56px; }
+.feature-caption { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 1.15rem; font-weight: 500; }
 
 /* ---------- 유튜브 파사드 (썸네일 → 클릭 시 재생) ---------- */
 .yt {
@@ -193,21 +248,6 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
 .yt:hover .yt-play { background: var(--blue); border-color: var(--blue); transform: translate(-50%, -50%) scale(1.05); }
 .yt.is-playing { cursor: default; }
 .yt.is-playing::after { opacity: 0; }
-
-/* ---------- 티커 ---------- */
-.ticker {
-  background: var(--ink); color: #fff;
-  overflow: hidden; white-space: nowrap;
-  border-top: 1px solid var(--dark-line); border-bottom: 1px solid var(--dark-line);
-}
-.ticker-track {
-  display: inline-flex; padding: 16px 0;
-  animation: ticker 32s linear infinite;
-  font-weight: 500; font-size: 1.05rem; letter-spacing: -0.01em;
-}
-.ticker-track > span { padding: 0 24px; }
-.ticker-track .dot { color: var(--blue-soft); margin-left: 20px; }
-@keyframes ticker { to { transform: translateX(-50%); } }
 
 /* ---------- 영상 그리드 ---------- */
 .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 28px; }
@@ -381,7 +421,8 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
 .no-js .reveal { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .ticker-track, .hero .eyebrow::before { animation: none; }
+  .scroll-cue span, .landing-motto, .landing-title, .landing-times { animation: none; }
+  .landing-bg iframe { display: none; }
   html { scroll-behavior: auto; }
 }
 
@@ -412,6 +453,7 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
   .nav-toggle.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
   body.nav-open { overflow: hidden; }
 
+  .times-more { display: none; }
   .worship-item { grid-template-columns: 1fr; gap: 24px; }
   .worship-item:nth-child(even) .worship-photo { order: 0; }
   .worship-photo { aspect-ratio: 16 / 9; }
@@ -429,4 +471,14 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
   .footer-top { grid-template-columns: 1fr; gap: 28px; }
   .hero-cta .btn, .welcome-cta .btn { flex: 1 1 100%; }
   .time-list li { flex-direction: column; gap: 2px; }
+  .landing-inner { padding-bottom: 210px; }
+  .times-inner { flex-wrap: wrap; gap: 14px; padding-top: 20px; padding-bottom: 22px; }
+  .times-label { width: 100%; }
+  .times-list { flex: 1 1 100%; }
+  .times-list li { padding: 0 12px; }
+  .times-list li:first-child { border-left: 0; padding-left: 0; }
+  .t-name { font-size: 0.8rem; }
+  .times-more { display: none; }
+  .scroll-cue { display: none; }
+  .feature-caption { font-size: 1rem; }
 }
