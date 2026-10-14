@@ -1177,3 +1177,9 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 .footer-name .brand-logo { height: 28px; }
 .footer-denom { display: flex; align-items: center; gap: 8px; color: #cfcfcf; font-size: .9rem; margin-top: 12px; }
 .footer-denom img { height: 22px; width: auto; }
+
+/* 교단 표기 — 랜딩·처음 오신 분 */
+.landing-denom { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; font-size: .8rem; letter-spacing: .04em; color: rgba(255,255,255,.72); }
+.landing-denom img { height: 17px; width: auto; opacity: .85; }
+.newcomer-denom { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; font-size: .85rem; color: #6b6b6b; }
+.newcomer-denom img { height: 18px; width: auto; }
