@@ -223,10 +223,18 @@
                 <p class="book-sub">교육철학</p>
               </li>
               <li class="slide">
-                <!-- 표지 사진: <img src="/static/images/textbook-praise.jpg" alt="찬양을 누리다 표지"> 로 교체 -->
-                <div class="book-cover book-cover--text"><span>찬양을<br />누리다</span></div>
-                <p class="book-title">찬양을 누리다</p>
-                <p class="book-sub">찬양</p>
+                <!-- 여러 권 시리즈: 표지 img 를 권 순서대로 넣고, 아래 vol-tabs 버튼 수를 맞추면 됩니다 -->
+                <div class="book-cover vol-cover">
+                  <img class="on" src="/static/images/textbook-praise-1.jpg" alt="찬양을 누리다 Vol.1 표지" loading="lazy" />
+                  <img src="/static/images/textbook-praise-2.jpg" alt="찬양을 누리다 Vol.2 표지" loading="lazy" />
+                  <img src="/static/images/textbook-praise-3.jpg" alt="찬양을 누리다 Vol.3 표지" loading="lazy" />
+                  <img src="/static/images/textbook-praise-4.jpg" alt="찬양을 누리다 Vol.4 표지" loading="lazy" />
+                </div>
+                <div class="vol-tabs" role="group" aria-label="찬양을 누리다 권 선택">
+                  <button type="button" aria-pressed="true" aria-label="1권">1</button><button type="button" aria-pressed="false" aria-label="2권">2</button><button type="button" aria-pressed="false" aria-label="3권">3</button><button type="button" aria-pressed="false" aria-label="4권">4</button>
+                </div>
+                <p class="book-title">찬양을 누리다<span class="book-series-count">전 4권</span></p>
+                <p class="book-sub">Enjoy Praise · 찬양팀 양육</p>
               </li>
               <li class="slide">
                 <!-- 권별 표지가 생기면 같은 슬라이드 안에서 대표 표지만 보여 줍니다 (Vol.1 표지 사용) -->

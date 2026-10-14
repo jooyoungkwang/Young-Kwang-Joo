@@ -480,3 +480,19 @@
   }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
   els.forEach(function (el) { io.observe(el); });
 })();
+
+/* ---------- 교재 시리즈: 권 번호 버튼으로 표지 전환 ---------- */
+(function () {
+  document.querySelectorAll(".vol-tabs").forEach(function (tabs) {
+    var cover = tabs.previousElementSibling;
+    if (!cover) return;
+    var imgs = cover.querySelectorAll("img");
+    var btns = tabs.querySelectorAll("button");
+    btns.forEach(function (b, i) {
+      b.addEventListener("click", function (e) {
+        imgs.forEach(function (im, k) { im.classList.toggle("on", k === i); if (k === i) im.loading = "eager"; });
+        btns.forEach(function (x, k) { x.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      });
+    });
+  });
+})();

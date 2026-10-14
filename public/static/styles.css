@@ -1155,3 +1155,18 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 .care-tile .care-tile-desc:has(.care-book-label) { color: var(--ink); font-weight: 500; }
 .sheet-book { font-weight: 500; margin: -8px 0 22px; }
 .book-vol { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--blue-soft); border: 1px solid rgba(156,196,232,.5); border-radius: 999px; padding: 1px 8px; margin-left: 4px; vertical-align: .15em; }
+
+/* 교재 시리즈 (여러 권): 권 번호 버튼으로 표지 전환 */
+.book-series-count { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--blue-soft); margin-left: 6px; }
+.vol-cover { position: relative; }
+.vol-cover img { position: absolute; inset: 0; opacity: 0; transition: opacity .45s var(--ease); }
+.vol-cover img.on { opacity: 1; position: relative; }
+.vol-tabs { display: flex; gap: 6px; margin-top: 14px; }
+.vol-tabs button {
+  min-width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28);
+  background: transparent; color: #cfcfcf; font-family: var(--mono); font-size: .8rem; cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.vol-tabs button:hover { border-color: #fff; color: #fff; }
+.vol-tabs button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.vol-tabs + .book-title { margin-top: 12px; }
