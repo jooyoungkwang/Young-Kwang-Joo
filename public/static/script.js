@@ -170,16 +170,24 @@
     track.addEventListener("pointerdown", function () { stopAuto(); });
     track.addEventListener("touchstart", function () { stopAuto(); }, { passive: true });
 
-    var auto = null;
-    function stopAuto() { if (auto) { clearInterval(auto); auto = null; } }
-    if (!reduceMotion) {
-      auto = setInterval(function () {
-        var r = slider.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) {   // 화면에 보일 때만
-          if (atEnd()) track.scrollTo({ left: 0, behavior: "smooth" }); else go(1);
-        }
-      }, 5000);
+    /* 자동 넘김: 5초마다. 사용자가 만지면 잠시 멈췄다가 8초 뒤 다시 시작 (마우스를 올려 둔 동안은 대기) */
+    var auto = null, resumeT = null, hovering = false;
+    function tick() {
+      if (hovering || document.hidden) return;
+      var r = slider.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) {   // 화면에 보일 때만
+        if (atEnd()) track.scrollTo({ left: 0, behavior: "smooth" }); else go(1);
+      }
     }
+    function startAuto() { if (!reduceMotion && !auto) auto = setInterval(tick, 5000); }
+    function stopAuto() {
+      if (auto) { clearInterval(auto); auto = null; }
+      clearTimeout(resumeT);
+      resumeT = setTimeout(startAuto, 8000);
+    }
+    slider.addEventListener("mouseenter", function () { hovering = true; });
+    slider.addEventListener("mouseleave", function () { hovering = false; });
+    startAuto();
     update();
   }
 
