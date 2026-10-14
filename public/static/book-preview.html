@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>교재 시리즈 표시 방식 미리보기 — 국제새명성교회</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <style>
+    body { background: var(--dark); }
+    .pv-top { position: sticky; top: 0; z-index: 10; background: rgba(17,17,17,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--dark-line); }
+    .pv-top .container { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+    .pv-top p { color: #fff; font-weight: 500; }
+    .pv-tabs { display: flex; gap: 6px; }
+    .pv-tabs a { color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 10px 18px; font-size: .88rem; min-height: 44px; display: inline-flex; align-items: center; }
+    .pv-tabs a:hover { background: var(--blue); border-color: var(--blue); }
+    .pv-option { padding: clamp(56px, 8vw, 96px) 0; border-bottom: 1px solid var(--dark-line); }
+    .pv-label { display: inline-block; font-family: var(--mono); font-size: .76rem; letter-spacing: .2em; color: var(--blue-soft); margin-bottom: 10px; }
+    .pv-option h2 { color: #fff; font-size: clamp(1.6rem, 3.4vw, 2.4rem); margin: 0 0 10px; }
+    .pv-desc { color: #a8a8a8; max-width: 44em; margin-bottom: 40px; }
+    .pv-desc b { color: #fff; font-weight: 500; }
+    .pv-back { display: inline-flex; margin: 40px 0 80px; color: #fff; }
+
+    /* 시리즈 공통 */
+    .book-series-count { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--blue-soft); margin-left: 6px; }
+
+    /* ── A안: 권 번호 버튼 ── */
+    .vol-cover { position: relative; }
+    .vol-cover img { position: absolute; inset: 0; opacity: 0; transition: opacity .45s var(--ease); }
+    .vol-cover img.on { opacity: 1; position: relative; }
+    .vol-tabs { display: flex; gap: 6px; margin-top: 14px; }
+    .vol-tabs button {
+      min-width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28);
+      background: transparent; color: #cfcfcf; font-family: var(--mono); font-size: .8rem; cursor: pointer;
+      transition: background .2s, border-color .2s, color .2s;
+    }
+    .vol-tabs button:hover { border-color: #fff; color: #fff; }
+    .vol-tabs button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .vol-tabs + .book-title { margin-top: 12px; }
+
+    /* ── B안: 겹쳐 보이기 (부채꼴) ── */
+    .slide--stack { flex-basis: clamp(240px, 28vw, 300px); }
+    .stack { position: relative; aspect-ratio: 5 / 7; width: calc(100% - 36px); }
+    .stack img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.5); transition: transform .5s var(--ease);
+    }
+    .stack img:nth-child(1) { z-index: 4; }
+    .stack img:nth-child(2) { z-index: 3; transform: translateX(12px) rotate(2.5deg); }
+    .stack img:nth-child(3) { z-index: 2; transform: translateX(24px) rotate(5deg); }
+    .stack img:nth-child(4) { z-index: 1; transform: translateX(36px) rotate(7.5deg); }
+    .slide--stack:hover .stack img:nth-child(1) { transform: translateX(-6px) rotate(-3deg); }
+    .slide--stack:hover .stack img:nth-child(2) { transform: translateX(22px) rotate(3deg); }
+    .slide--stack:hover .stack img:nth-child(3) { transform: translateX(46px) rotate(8deg); }
+    .slide--stack:hover .stack img:nth-child(4) { transform: translateX(68px) rotate(13deg); }
+    .slide--stack .book-title { margin-top: 22px; }
+    .stack-open { margin-top: 10px; background: none; border: 0; color: var(--blue-soft); font: inherit; font-size: .88rem; cursor: pointer; min-height: 44px; padding: 0; }
+    .stack-open:hover { color: #fff; }
+    /* 펼쳐 보기 패널 */
+    .vol-sheet { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.82); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .vol-sheet.open { display: flex; }
+    .vol-sheet-inner { max-width: 1000px; width: 100%; }
+    .vol-sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; color: #fff; }
+    .vol-sheet-head button { width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; font-size: 1rem; cursor: pointer; }
+    .vol-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .vol-grid figure img { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; border-radius: 8px; }
+    .vol-grid figcaption { color: #cfcfcf; font-family: var(--mono); font-size: .76rem; letter-spacing: .1em; margin-top: 8px; text-align: center; }
+    @media (max-width: 640px) {
+      .vol-grid { grid-template-columns: 1fr 1fr; }
+      .slide--stack { flex-basis: 230px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="pv-top">
+    <div class="container">
+      <p>교재 시리즈 표시 방식 미리보기</p>
+      <nav class="pv-tabs"><a href="#optA">A안 · 권 버튼</a><a href="#optB">B안 · 겹쳐 보기</a></nav>
+    </div>
+  </header>
+
+  <!-- ===================== A안 ===================== -->
+  <section class="pv-option" id="optA">
+    <div class="container">
+      <span class="pv-label">Option A · 추천</span>
+      <h2>시리즈 1칸 + 권 번호 버튼</h2>
+      <p class="pv-desc">표지 아래 <b>1 · 2 · 3 · 4</b> 버튼을 누르면 그 자리에서 표지가 바뀝니다. 슬라이드 칸 수는 교재 종류 수(7칸) 그대로입니다.</p>
+
+      <article class="orig-block">
+        <div class="orig-meta">
+          <p class="card-num">01</p>
+          <h3>교재</h3>
+          <p>교재를 만들 수 있다는 것은 교회가 하고자하는 바가 분명하다는 뜻입니다.</p>
+          <div class="slider-nav" data-for="sliderA">
+            <button type="button" class="slider-btn" data-dir="-1" aria-label="이전">←</button>
+            <span class="slider-count mono-label"><b class="now">01</b> / <span class="total">07</span></span>
+            <button type="button" class="slider-btn" data-dir="1" aria-label="다음">→</button>
+          </div>
+        </div>
+        <div class="slider" id="sliderA">
+          <ul class="slider-track">
+            <li class="slide">
+              <div class="book-cover vol-cover" data-series="praise">
+                <img class="on" src="/static/images/textbook-praise-1.jpg" alt="찬양을 누리다 Vol.1 표지" />
+                <img src="/static/images/textbook-praise-2.jpg" alt="찬양을 누리다 Vol.2 표지" loading="lazy" />
+                <img src="/static/images/textbook-praise-3.jpg" alt="찬양을 누리다 Vol.3 표지" loading="lazy" />
+                <img src="/static/images/textbook-praise-4.jpg" alt="찬양을 누리다 Vol.4 표지" loading="lazy" />
+              </div>
+              <div class="vol-tabs" role="group" aria-label="찬양을 누리다 권 선택">
+                <button type="button" aria-pressed="true">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button>
+              </div>
+              <p class="book-title">찬양을 누리다<span class="book-series-count">전 4권</span></p>
+              <p class="book-sub">Enjoy Praise · 찬양팀 양육</p>
+            </li>
+            <li class="slide">
+              <div class="book-cover"><img src="/static/images/textbook-serve-1.jpg" alt="섬김을 누리다 Vol.1 표지" /></div>
+              <p class="book-title">섬김을 누리다 <span class="book-vol">Vol.1</span></p>
+              <p class="book-sub">섬김이들을 위한 52주 양육</p>
+            </li>
+            <li class="slide">
+              <div class="book-cover"><img src="/static/images/textbook-gospel-we-enjoy.jpg" alt="복음을 누리는 우리 표지" /></div>
+              <p class="book-title">복음을 누리는 우리</p>
+              <p class="book-sub">대표 양육 · 전 세대 통합 교재</p>
+            </li>
+            <li class="slide">
+              <div class="book-cover"><img src="/static/images/textbook-next-gen.jpg" alt="다음세대가 복음을 누리다 표지" /></div>
+              <p class="book-title">다음세대가 복음을 누리다</p>
+              <p class="book-sub">교사교육 · 현장중심 52주</p>
+            </li>
+            <li class="slide">
+              <div class="book-cover book-cover--text"><span>좋아서<br />교육</span></div>
+              <p class="book-title">좋아서 교육</p>
+              <p class="book-sub">교육철학</p>
+            </li>
+            <li class="slide">
+              <div class="book-cover book-cover--text"><span>나는<br />하나님의<br />동역자입니다</span></div>
+              <p class="book-title">나는 하나님의 동역자입니다</p>
+              <p class="book-sub">동역</p>
+            </li>
+            <li class="slide">
+              <div class="book-cover book-cover--text"><span>복음과<br />일상</span></div>
+              <p class="book-title">복음과 일상</p>
+              <p class="book-sub">시리즈</p>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== B안 ===================== -->
+  <section class="pv-option" id="optB">
+    <div class="container">
+      <span class="pv-label">Option B</span>
+      <h2>표지 겹쳐 보이기</h2>
+      <p class="pv-desc">1권 뒤로 2·3·4권이 살짝 비켜 겹쳐 보입니다. 마우스를 올리면 <b>부채처럼 펼쳐지고</b>, “4권 모두 보기”를 누르면 전체 표지가 한 화면에 나옵니다.</p>
+
+      <article class="orig-block">
+        <div class="orig-meta">
+          <p class="card-num">01</p>
+          <h3>교재</h3>
+          <p>교재를 만들 수 있다는 것은 교회가 하고자하는 바가 분명하다는 뜻입니다.</p>
+          <div class="slider-nav" data-for="sliderB">
+            <button type="button" class="slider-btn" data-dir="-1" aria-label="이전">←</button>
+            <span class="slider-count mono-label"><b class="now">01</b> / <span class="total">07</span></span>
+            <button type="button" class="slider-btn" data-dir="1" aria-label="다음">→</button>
+          </div>
+        </div>
+        <div class="slider" id="sliderB">
+          <ul class="slider-track">
+            <li class="slide slide--stack">
+              <div class="stack">
+                <img src="/static/images/textbook-praise-1.jpg" alt="찬양을 누리다 Vol.1 표지" />
+                <img src="/static/images/textbook-praise-2.jpg" alt="" />
+                <img src="/static/images/textbook-praise-3.jpg" alt="" />
+                <img src="/static/images/textbook-praise-4.jpg" alt="" />
+              </div>
+              <p class="book-title">찬양을 누리다<span class="book-series-count">전 4권</span></p>
+              <p class="book-sub">Enjoy Praise · 찬양팀 양육</p>
+              <button type="button" class="stack-open" data-open="praiseSheet">4권 모두 보기 →</button>
+            </li>
+            <li class="slide">
+              <div class="book-cover"><img src="/static/images/textbook-serve-1.jpg" alt="섬김을 누리다 Vol.1 표지" /></div>
+              <p class="book-title">섬김을 누리다 <span class="book-vol">Vol.1</span></p>
+              <p class="book-sub">섬김이들을 위한 52주 양육</p>
+            </li>
+            <li class="slide">
+              <div class="book-cover"><img src="/static/images/textbook-gospel-we-enjoy.jpg" alt="복음을 누리는 우리 표지" /></div>
+              <p class="book-title">복음을 누리는 우리</p>
+              <p class="book-sub">대표 양육 · 전 세대 통합 교재</p>
+            </li>
+            <li class="slide">
+              <div class="book-cover"><img src="/static/images/textbook-next-gen.jpg" alt="다음세대가 복음을 누리다 표지" /></div>
+              <p class="book-title">다음세대가 복음을 누리다</p>
+              <p class="book-sub">교사교육 · 현장중심 52주</p>
+            </li>
+            <li class="slide">
+              <div class="book-cover book-cover--text"><span>좋아서<br />교육</span></div>
+              <p class="book-title">좋아서 교육</p>
+              <p class="book-sub">교육철학</p>
+            </li>
+            <li class="slide">
+              <div class="book-cover book-cover--text"><span>나는<br />하나님의<br />동역자입니다</span></div>
+              <p class="book-title">나는 하나님의 동역자입니다</p>
+              <p class="book-sub">동역</p>
+            </li>
+            <li class="slide">
+              <div class="book-cover book-cover--text"><span>복음과<br />일상</span></div>
+              <p class="book-title">복음과 일상</p>
+              <p class="book-sub">시리즈</p>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="vol-sheet" id="praiseSheet" role="dialog" aria-modal="true" aria-label="찬양을 누리다 전권 표지">
+        <div class="vol-sheet-inner">
+          <div class="vol-sheet-head"><p>찬양을 누리다 · 전 4권</p><button type="button" data-close aria-label="닫기">✕</button></div>
+          <div class="vol-grid">
+            <figure><img src="/static/images/textbook-praise-1.jpg" alt="Vol.1" /><figcaption>VOL.1</figcaption></figure>
+            <figure><img src="/static/images/textbook-praise-2.jpg" alt="Vol.2" /><figcaption>VOL.2</figcaption></figure>
+            <figure><img src="/static/images/textbook-praise-3.jpg" alt="Vol.3" /><figcaption>VOL.3</figcaption></figure>
+            <figure><img src="/static/images/textbook-praise-4.jpg" alt="Vol.4" /><figcaption>VOL.4</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><a class="pv-back btn btn-ghost btn-sm" href="/#orig-textbooks">← 홈페이지로 돌아가기</a></div>
+
+  <script>
+    // 슬라이더 (좌우 버튼 + 카운트)
+    document.querySelectorAll(".slider-nav").forEach(function (nav) {
+      var track = document.getElementById(nav.dataset.for).querySelector(".slider-track");
+      var slides = track.children, now = nav.querySelector(".now");
+      nav.querySelector(".total").textContent = String(slides.length).padStart(2, "0");
+      function idx() { var x = track.scrollLeft, best = 0; for (var i = 0; i < slides.length; i++) if (Math.abs(slides[i].offsetLeft - track.offsetLeft - x) < Math.abs(slides[best].offsetLeft - track.offsetLeft - x)) best = i; return best; }
+      nav.querySelectorAll(".slider-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var i = Math.max(0, Math.min(slides.length - 1, idx() + (+b.dataset.dir)));
+          track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: "smooth" });
+        });
+      });
+      track.addEventListener("scroll", function () { now.textContent = String(idx() + 1).padStart(2, "0"); }, { passive: true });
+    });
+    // A안: 권 버튼
+    document.querySelectorAll(".vol-tabs").forEach(function (tabs) {
+      var imgs = tabs.previousElementSibling.querySelectorAll("img");
+      tabs.querySelectorAll("button").forEach(function (b, i) {
+        b.addEventListener("click", function () {
+          imgs.forEach(function (im, k) { im.classList.toggle("on", k === i); });
+          tabs.querySelectorAll("button").forEach(function (x, k) { x.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+        });
+      });
+    });
+    // B안: 전권 보기
+    document.querySelectorAll("[data-open]").forEach(function (b) {
+      var sheet = document.getElementById(b.dataset.open);
+      b.addEventListener("click", function () { sheet.classList.add("open"); });
+      sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest("[data-close]")) sheet.classList.remove("open"); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") sheet.classList.remove("open"); });
+    });
+  </script>
+</body>
+</html>
