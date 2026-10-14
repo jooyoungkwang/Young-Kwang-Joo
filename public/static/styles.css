@@ -1170,3 +1170,10 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 .vol-tabs button:hover { border-color: #fff; color: #fff; }
 .vol-tabs button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
 .vol-tabs + .book-title { margin-top: 12px; }
+
+/* 교단 로고 */
+.brand-logo { width: auto; height: 26px; display: inline-block; flex-shrink: 0; }
+.footer-name { display: flex; align-items: center; gap: 10px; }
+.footer-name .brand-logo { height: 28px; }
+.footer-denom { display: flex; align-items: center; gap: 8px; color: #cfcfcf; font-size: .9rem; margin-top: 12px; }
+.footer-denom img { height: 22px; width: auto; }
