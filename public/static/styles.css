@@ -1183,3 +1183,21 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 .landing-denom img { height: 17px; width: auto; opacity: .85; }
 .newcomer-denom { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; font-size: .85rem; color: #6b6b6b; }
 .newcomer-denom img { height: 18px; width: auto; }
+
+/* 자주 묻는 질문 (FAQ) */
+.faq-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 56px; }
+.faq-cat { color: var(--blue); margin-bottom: 8px; }
+.faq-group { border-top: 1px solid var(--ink); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 28px; align-items: center; gap: 16px; min-height: 60px; padding: 14px 0; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-q { font-weight: 600; font-size: 1.02rem; }
+.faq-item summary:hover .faq-q { color: var(--blue); }
+.faq-item[open] .cw-sum-icon { background: var(--blue); border-color: var(--blue); }
+.faq-item[open] .cw-sum-icon::before, .faq-item[open] .cw-sum-icon::after { background: #fff; }
+.faq-item[open] .cw-sum-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+.faq-a { color: #3d3d3d; padding: 0 44px 22px 0; line-height: 1.75; animation: cwOpen .3s var(--ease); }
+.faq-link { display: inline-block; margin-top: 6px; color: var(--blue); font-weight: 600; white-space: nowrap; }
+@media (max-width: 900px) { .faq-groups { grid-template-columns: 1fr; gap: 36px; } .faq-a { padding-right: 0; } }
+.t-sub { display: block; font-size: .78rem; color: rgba(255,255,255,.6); margin-top: 2px; letter-spacing: .02em; }
+.contact-text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
