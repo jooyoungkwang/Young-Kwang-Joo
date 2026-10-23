@@ -60,7 +60,7 @@ pm2 start ecosystem.config.cjs   # http://localhost:3000
 - 섹션 순서: 랜딩 → 담임목사(+주일예배 영상 #worship-videos) → 고유 컨텐츠 → 처음 오신 분 → 교회 소개 → 예배시간 → 돌봄 → **주보(#bulletin)**
 - 삭제: 예배 소개(5개 예배 카드), "영상으로 먼저 만나보세요" 섹션, 동역자 목록의 김다정 전도사 중복
 - 동역자: 4:5 사진 카드(데스크톱 4열 / 모바일 2열)
-- 주보: smschurch.net 주보 22주치(2026-05-24 ~ 2026-10-18) 이미지 → public/static/images/bulletin/날짜-쪽.jpg
+- 주보: smschurch.net 주보 23주치(2026-05-24 ~ 2026-10-25) 이미지 → public/static/images/bulletin/날짜-쪽.jpg
   - 새 주보 추가: 이미지 4장을 넣고 index.html 의 `<script id="bulletinData">` JSON 맨 앞에 {"date":"YYYY-MM-DD","pages":[...]} 추가
   - 최신 주보 자동 표시, 날짜 선택으로 지난 주보, 클릭 시 전체화면 뷰어(확대·좌우 넘김·ESC)
 
