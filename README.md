@@ -93,3 +93,8 @@ pm2 start ecosystem.config.cjs   # http://localhost:3000
 - `<head>`에 schema.org JSON-LD (Church + FAQPage) — 검색엔진·AI가 질문/답을 바로 읽음
 - 수정: `tools/build_faq.py` 의 FAQ 목록을 고친 뒤 `python3 tools/build_faq.py` → 화면 HTML과 JSON-LD가 함께 갱신
 - 토요새벽기도: 오전 7:00 (국가를 위한 기도회 → 토요새벽기도로 명칭 변경)
+
+## 외부 연결
+- **사역창고** (muse.ai): 헤더 오른쪽 파란 버튼 `.nav-cta` — PC·모바일 항상 표시, 푸터 Follow에도 링크
+- **셀베이션캠프** (www.salvationcamp.net): 담임목사 섹션 다음 파란 풀폭 배너 `#salvation-camp` + 푸터 링크
+  - ※ 차수·시즌·주제·일정은 시즌마다 수정 (현재: 제163차 2027 겨울 "정서를 돌보다", 2027.1.28–29)
