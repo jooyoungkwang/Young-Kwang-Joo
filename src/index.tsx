@@ -13,13 +13,15 @@ app.get('/api/health', (c) => c.json({ ok: true }))
  * 매주 토요일 오전 6시(KST)마다 캐시 키가 바뀌어, 그 뒤 첫 방문 때 Notion 에서 새로 읽어 옵니다.
  */
 app.get('/api/history', async (c) => {
-  // 캐시·Notion 어느 쪽이 실패해도 500 대신 빈 목록을 돌려줍니다 (화면에는 정적 연혁이 그대로 보임)
-  const empty = () => c.json({ updated: null, items: [] }, 200, { 'cache-control': 'public, max-age=600' })
+  // 어떤 단계에서 실패해도 500 대신 빈 목록을 돌려줌 (화면은 정적 연혁만 표시)
+  let cache: Cache | undefined
+  let key: Request | undefined
+  let winId = ''
   try {
     const win = refreshWindow()
-    let cache: Cache | undefined
-    try { cache = (globalThis as any).caches?.default } catch { cache = undefined }
-    const key = new Request(new URL('/api/history?week=' + win.id, c.req.url).toString())
+    winId = win.id
+    try { cache = (globalThis as any).caches?.default as Cache | undefined } catch { cache = undefined }
+    key = new Request(new URL('/api/history?week=' + win.id, c.req.url).toString())
     if (cache) {
       try { const hit = await cache.match(key); if (hit) return hit } catch { cache = undefined }
     }
@@ -31,13 +33,17 @@ app.get('/api/history', async (c) => {
         'x-history-week': win.id,
       },
     })
-    if (cache) {
-      try { c.executionCtx.waitUntil(cache.put(key, res.clone()).catch(() => {})) } catch { /* 캐시 없이 응답 */ }
+    if (cache && key) {
+      const put = cache.put(key, res.clone()).catch(() => {})
+      try { c.executionCtx.waitUntil(put) } catch { /* executionCtx 없음 */ }
     }
     return res
   } catch (e) {
-    console.error('history feed failed', e)
-    return empty()
+    const msg = String((e as any)?.message || e).slice(0, 160)
+    return c.json({ updated: null, items: [], error: msg }, 200, {
+      'cache-control': 'public, max-age=600',
+      'x-history-week': winId,
+    })
   }
 })
 
