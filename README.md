@@ -98,3 +98,8 @@ pm2 start ecosystem.config.cjs   # http://localhost:3000
 - **사역창고** (muse.ai): 헤더 오른쪽 파란 버튼 `.nav-cta` — PC·모바일 항상 표시, 푸터 Follow에도 링크
 - **셀베이션캠프** (www.salvationcamp.net): 담임목사 섹션 다음 파란 풀폭 배너 `#salvation-camp` + 푸터 링크
   - ※ 차수·시즌·주제·일정은 시즌마다 수정 (현재: 제163차 2027 겨울 "정서를 돌보다", 2027.1.28–29)
+
+## 공유 썸네일 (OG 이미지)
+- `public/static/images/og-image.jpg` (1200x630) — 메인 화면(배경 + 복음을 누리다 + 국제새명성교회 + 교단) 캡처
+- `<head>` og:image / twitter:image 는 절대주소 + `?v=2` (교체 시 숫자를 올려 메신저 캐시 갱신)
+- 도메인을 바꾸면 og:url · og:image 주소도 함께 수정
