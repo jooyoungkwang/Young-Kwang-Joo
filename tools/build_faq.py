@@ -49,7 +49,7 @@ for cat, qs in FAQ:
 out += ['        </div>','      </div>','    </section>','']
 section='\n'.join(out)+'\n'
 ld = {"@context":"https://schema.org","@graph":[
- {"@type":"Church","name":"국제새명성교회","alternateName":["고덕국제새명성교회","평택 고덕 새명성교회"],
+ {"@type":"Church","name":"국제새명성교회","alternateName":["평택 국제새명성교회","고덕국제새명성교회","평택 고덕 새명성교회"],
   "description":"대한예수교장로회(통합) 소속, 평택 고덕국제신도시의 교회입니다.",
   "address":{"@type":"PostalAddress","streetAddress":"고덕갈평10길 161","addressLocality":"평택시","addressRegion":"경기도","addressCountry":"KR"},
   "telephone":"+82-31-668-9182","email":"baloche21@naver.com","foundingDate":"2024",

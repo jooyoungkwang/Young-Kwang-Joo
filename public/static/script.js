@@ -370,7 +370,7 @@
 
   function render(i) {
     current = list[i];
-    dateEl.innerHTML = '<span class="caption-label">' + (i === 0 ? "Latest" : "Archive") + "</span> " + fmt(current.date) + " 주보";
+    dateEl.innerHTML = '<span class="caption-label' + (i === 0 ? ' is-latest">Latest' : '">Archive') + "</span> " + fmt(current.date) + " 주보";
     pagesEl.innerHTML = "";
     current.pages.forEach(function (src, n) {
       var btn = document.createElement("button");

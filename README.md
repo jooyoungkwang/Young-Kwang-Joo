@@ -103,3 +103,7 @@ pm2 start ecosystem.config.cjs   # http://localhost:3000
 - `public/static/images/og-image.jpg` (1200x630) — 메인 화면(배경 + 복음을 누리다 + 국제새명성교회 + 교단) 캡처
 - `<head>` og:image / twitter:image 는 절대주소 + `?v=2` (교체 시 숫자를 올려 메신저 캐시 갱신)
 - 도메인을 바꾸면 og:url · og:image 주소도 함께 수정
+
+## 컬러 (2026-10-28 변경)
+- 메인 `--blue #035aac` · 보조 `--lime #B5E61D` (다크·블루 배경 라벨, 제목 아래 포인트 바, 사역창고·캠프 버튼, 선택 영역) · 작은 강조 `--coral #FF6B35` (Latest 배지, 실시간 점, 스크롤 표시)
+- 평택 표기: 헤더 이름 앞 라임 칩 「평택」, 랜딩 맨 위 「● 평택 고덕국제신도시」, 페이지 제목·공유 제목 "평택 국제새명성교회"

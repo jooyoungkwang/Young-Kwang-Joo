@@ -11,7 +11,10 @@
 :root {
   --blue: #035aac;          /* 유일한 포인트 컬러 */
   --blue-deep: #024a8f;
-  --blue-soft: #9cc4e8;     /* 다크 배경 위 라벨용 (같은 계열 틴트) */
+  --blue-soft: #9cc4e8;     /* (이전 다크 라벨색, 현재는 --lime 사용) */
+  --lime: #B5E61D;          /* 보조 컬러: 다크·블루 배경 위 라벨·강조 */
+  --lime-deep: #9ccc0f;
+  --coral: #FF6B35;         /* 작은 강조 전용 (Latest 배지·라이브 점 등) */
   --ink: #161616;
   --ivory: #f4f3ef;
   --white: #ffffff;
@@ -76,7 +79,7 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
 .eyebrow { color: var(--blue); }
 .eyebrow::before { content: "✦ "; }
 .mono-label { color: var(--muted); margin-bottom: 10px; }
-.eyebrow-light { color: var(--blue-soft); }
+.eyebrow-light { color: var(--lime); }
 .eyebrow-white { color: #fff; }
 .lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 40em; }
 
@@ -118,7 +121,7 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
 .site-header.scrolled { background: rgba(17,17,17,.9); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.06rem; letter-spacing: -0.01em; }
-.brand-mark { color: var(--blue-soft); }
+.brand-mark { color: var(--lime); }
 .main-nav { display: flex; gap: 30px; }
 .main-nav a {
   font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,.72);
@@ -186,7 +189,7 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
 .times-inner { display: flex; align-items: center; gap: clamp(20px, 4vw, 56px); padding-top: 26px; padding-bottom: 26px; }
 .times-label {
   font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--blue-soft); white-space: nowrap;
+  color: var(--lime); white-space: nowrap;
 }
 .times-list { display: flex; flex: 1; gap: 0; }
 .times-list li {
@@ -280,7 +283,7 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
 .check-list li:last-child { border-bottom: 0; }
 .check-list li::before { content: "→"; position: absolute; left: 0; color: var(--blue); }
 .check-list-light li { border-color: var(--dark-line); color: #cfcfcf; }
-.check-list-light li::before { color: var(--blue-soft); }
+.check-list-light li::before { color: var(--lime); }
 
 .welcome-box {
   margin-top: 20px; border-radius: var(--radius); padding: clamp(44px, 6vw, 72px) 36px;
@@ -325,8 +328,8 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
 .worship-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .worship-photo-label {
   font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.26em;
-  color: var(--blue-soft); text-transform: uppercase; position: relative; z-index: 1;
-  border: 1px dashed rgba(156,196,232,.4); padding: 8px 16px; border-radius: 999px;
+  color: var(--lime); text-transform: uppercase; position: relative; z-index: 1;
+  border: 1px dashed rgba(181,230,29,.4); padding: 8px 16px; border-radius: 999px;
 }
 /* 에디토리얼 넘버링 — 사진 좌하단 오버레이 */
 .worship-photo::after {
@@ -364,7 +367,7 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
 .tag-list li { border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-size: 0.9rem; background: var(--ivory); }
 .card-dark { background: var(--ink); border-color: var(--ink); color: #fff; }
 .card-dark p { color: #bdbdbd; }
-.card-dark .card-num, .card-dark .card-link { color: var(--blue-soft); }
+.card-dark .card-num, .card-dark .card-link { color: var(--lime); }
 
 /* ---------- 샬롬나잇 ---------- */
 .shalom-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(36px, 5vw, 72px); align-items: center; }
@@ -379,7 +382,7 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
   transition: border-color .3s, transform .3s var(--ease);
 }
 .shalom-point:hover { border-color: var(--blue); transform: translateY(-3px); }
-.shalom-point .card-num { color: var(--blue-soft); margin-bottom: 20px; }
+.shalom-point .card-num { color: var(--lime); margin-bottom: 20px; }
 .shalom-point h3 { color: #fff; font-size: 1.35rem; font-weight: 500; margin-bottom: 12px; }
 .shalom-point > p:not(.card-num) { color: #b5b5b5; }
 .guest-list li { padding: 9px 0; border-bottom: 1px solid var(--dark-line); color: #e6e6e6; }
@@ -387,7 +390,7 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
 .guest-list span { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; color: #8e8e8e; margin-left: 8px; }
 .shalom-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-top: 36px; border-top: 1px solid var(--dark-line); }
 .shalom-note { color: #b5b5b5; max-width: 36em; }
-.shalom-note .mono-label { color: var(--blue-soft); margin: 0 10px 0 0; }
+.shalom-note .mono-label { color: var(--lime); margin: 0 10px 0 0; }
 .shalom-cta { display: flex; gap: 12px; flex-wrap: wrap; }
 
 /* ---------- 교회 소개 · Values ---------- */
@@ -412,7 +415,7 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
 .footer-motto { color: #8e8e8e; margin-top: 6px; }
 .footer-col .mono-label { color: #8e8e8e; }
 .footer-col p { font-size: 0.94rem; line-height: 2; }
-.footer-col a:hover { color: var(--blue-soft); }
+.footer-col a:hover { color: var(--lime); }
 .site-footer .muted { color: #6f6f6f; }
 .copyright { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; color: #6f6f6f; margin-top: 28px; }
 
@@ -447,7 +450,7 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
   .main-nav.open { opacity: 1; visibility: visible; transform: none; }
   .main-nav a { padding: 18px 0; border-bottom: 1px solid var(--dark-line); font-size: 1.5rem; color: #fff; letter-spacing: -0.02em; }
   .main-nav a::after { display: none; }
-  .main-nav a.active { color: var(--blue-soft); }
+  .main-nav a.active { color: var(--lime); }
   .nav-toggle { display: block; }
   .nav-toggle.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
   .nav-toggle.open span:nth-child(2) { opacity: 0; }
@@ -497,7 +500,7 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
 }
 .orig-meta h3, .orig-media-body h3 { color: #fff; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500; letter-spacing: -0.02em; margin-bottom: 12px; }
 .orig-meta > p:not(.card-num) { color: #b5b5b5; }
-.section-dark .card-num { color: var(--blue-soft); margin-bottom: 18px; }
+.section-dark .card-num { color: var(--lime); margin-bottom: 18px; }
 .slider-nav { display: flex; align-items: center; gap: 14px; margin-top: 30px; }
 .slider-btn {
   width: 46px; height: 46px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35);
@@ -529,7 +532,7 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
 }
 .book-cover--text::before {
   content: "✦ 국제새명성교회"; position: absolute; top: 20px; left: 22px;
-  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.18em; color: var(--blue-soft);
+  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.18em; color: var(--lime);
 }
 .book-cover--text span { color: #fff; font-size: 1.55rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
 .book-title { color: #fff; font-weight: 500; margin-top: 16px; }
@@ -672,10 +675,10 @@ body.nav-open .dm-float { opacity: 0; pointer-events: none; }
 .care-chips span { font-size: 0.85rem; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); }
 .care-tile-cta { display: block; margin-top: 24px; font-weight: 600; color: var(--blue); }
 .care-tile--dark { background: var(--ink); border-color: var(--ink); color: #fff; }
-.care-tile--dark .card-num { color: var(--blue-soft); }
+.care-tile--dark .card-num { color: var(--lime); }
 .care-tile--dark .care-tile-desc { color: #b5b5b5; }
 .care-tile--dark .care-chips span { background: transparent; border-color: var(--dark-line); color: #e6e6e6; }
-.care-tile--dark .care-tile-cta { color: var(--blue-soft); }
+.care-tile--dark .care-tile-cta { color: var(--lime); }
 
 /* ---------- 상세 패널 ---------- */
 .sheet { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -784,7 +787,7 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 .times-group .times-label { writing-mode: horizontal-tb; }
 .times-group .times-list li { padding: 0 clamp(10px, 1.6vw, 22px); }
 .times-group .times-list li:first-child { border-left: 0; padding-left: 0; }
-.t-name em { font-style: normal; font-family: var(--mono); font-size: 0.72em; color: var(--blue-soft); margin-left: 2px; }
+.t-name em { font-style: normal; font-family: var(--mono); font-size: 0.72em; color: var(--lime); margin-left: 2px; }
 .times-group .t-time { font-size: clamp(1.35rem, 2.3vw, 2rem); }
 @media (max-width: 1180px) {
   .times-group { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -834,13 +837,13 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
   margin-top: 20px; display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(24px, 4vw, 48px); align-items: center;
   background: var(--ink); color: #fff; border-radius: var(--radius); padding: clamp(28px, 4vw, 48px);
 }
-.wvideo .mono-label { color: var(--blue-soft); }
+.wvideo .mono-label { color: var(--lime); }
 .wvideo h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500; letter-spacing: -0.02em; margin-bottom: 10px; }
 .wvideo-text > p:not(.mono-label) { color: #bdbdbd; }
 .wvideo-links { margin-top: 22px; border-top: 1px solid var(--dark-line); }
 .wvideo-links a { display: flex; justify-content: space-between; align-items: center; padding: 14px 2px; border-bottom: 1px solid var(--dark-line); font-weight: 500; transition: color .2s, padding .25s var(--ease); }
-.wvideo-links a i { font-style: normal; color: var(--blue-soft); }
-.wvideo-links a:hover { color: var(--blue-soft); padding-left: 8px; }
+.wvideo-links a i { font-style: normal; color: var(--lime); }
+.wvideo-links a:hover { color: var(--lime); padding-left: 8px; }
 .wvideo-player figcaption { margin-top: 12px; color: #cfcfcf; font-size: 0.92rem; display: flex; gap: 10px; align-items: center; }
 
 .worship-subhead { margin: clamp(64px, 8vw, 96px) 0 8px; }
@@ -866,7 +869,7 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
     padding: 16px 20px; border: 0; border-bottom: 1px solid var(--line);
   }
   .sched-group--sunday .sched-cat { background: var(--ink); color: #fff; border-bottom-color: var(--ink); }
-  .sched-group--sunday .cat-en { color: var(--blue-soft); }
+  .sched-group--sunday .cat-en { color: var(--lime); }
   .sched-group--weekday .sched-cat { background: var(--blue); color: #fff; border-bottom-color: var(--blue); }
   .sched-group--weekday .cat-en { color: rgba(255,255,255,.75); }
   .sched-group--next .sched-cat { background: var(--ivory); }
@@ -949,7 +952,7 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 .intro-facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 28px; border-top: 1px solid rgba(255,255,255,.22); }
 .intro-facts > div { padding: 18px clamp(24px, 4vw, 56px) 22px; border-right: 1px solid rgba(255,255,255,.14); }
 .intro-facts > div:last-child { border-right: 0; }
-.intro-facts dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .2em; color: var(--blue-soft); margin-bottom: 4px; }
+.intro-facts dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .2em; color: var(--lime); margin-bottom: 4px; }
 .intro-facts dd { font-size: 1.02rem; font-weight: 500; }
 
 .intro-block { padding-top: clamp(72px, 9vw, 112px); scroll-margin-top: calc(var(--header-h) + 16px); }
@@ -1154,10 +1157,10 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 .care-book-label { display: inline-block; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; color: var(--blue); border: 1px solid currentColor; border-radius: 999px; padding: 2px 9px; margin-right: 6px; vertical-align: .1em; }
 .care-tile .care-tile-desc:has(.care-book-label) { color: var(--ink); font-weight: 500; }
 .sheet-book { font-weight: 500; margin: -8px 0 22px; }
-.book-vol { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--blue-soft); border: 1px solid rgba(156,196,232,.5); border-radius: 999px; padding: 1px 8px; margin-left: 4px; vertical-align: .15em; }
+.book-vol { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--lime); border: 1px solid rgba(181,230,29,.5); border-radius: 999px; padding: 1px 8px; margin-left: 4px; vertical-align: .15em; }
 
 /* 교재 시리즈 (여러 권): 권 번호 버튼으로 표지 전환 */
-.book-series-count { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--blue-soft); margin-left: 6px; }
+.book-series-count { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--lime); margin-left: 6px; }
 .vol-cover { position: relative; }
 .vol-cover img { position: absolute; inset: 0; opacity: 0; transition: opacity .45s var(--ease); }
 .vol-cover img.on { opacity: 1; position: relative; }
@@ -1227,3 +1230,41 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 .camp-btn { color: var(--blue); }
 .camp-btn:hover { color: #fff; border-color: #fff; }
 @media (max-width: 900px) { .camp-inner { grid-template-columns: 1fr; gap: 32px; } }
+
+
+/* ============ 보조 컬러: 라임 #B5E61D · 작은 강조: 코랄 #FF6B35 ============ */
+::selection { background: var(--lime); color: var(--ink); }
+/* 랜딩 — 평택 위치 칩 + 모토 라임 */
+.landing-loc {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: clamp(14px, 2vw, 22px);
+  padding: 7px 16px 7px 12px; border: 1px solid rgba(181,230,29,.55); border-radius: 999px;
+  background: rgba(17,17,17,.35); color: #fff; font-size: clamp(.86rem, 1.4vw, 1rem); font-weight: 600; letter-spacing: .02em;
+  animation: rise 1s var(--ease) .1s both;
+}
+.landing-loc .loc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(181,230,29,.22); }
+.landing-loc em { font-style: normal; color: var(--lime); }
+.landing-motto { color: var(--lime); }
+/* 헤더 — 평택 표기, 사역창고 라임 버튼 */
+.brand-loc { font-size: .72rem; font-weight: 700; color: var(--ink); background: var(--lime); border-radius: 999px; padding: 2px 8px; letter-spacing: .02em; }
+@media (max-width: 380px) { .brand-loc { display: none; } }
+.nav-cta { background: var(--lime); color: var(--ink); }
+.nav-cta:hover { background: #fff; color: var(--ink); }
+.main-nav a.active, .main-nav a:hover { color: #fff; }
+.main-nav a::after { background: var(--lime); height: 2px; }
+/* 다크 섹션 eyebrow 별표, 교재 권 버튼 */
+.section-dark .eyebrow::before, .eyebrow-light::before { color: var(--lime); }
+.vol-tabs button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+/* 셀베이션캠프 배너 */
+.camp-label, .camp-season { color: var(--lime); }
+.camp-btn { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.camp-btn:hover { background: #fff; border-color: #fff; color: var(--ink); }
+/* 라이트 섹션: 제목 아래 라임 포인트 바 */
+.section-head h2::after { content: ""; display: block; width: 44px; height: 5px; border-radius: 3px; background: var(--lime); margin-top: 18px; }
+.section-head.center h2::after { margin-left: auto; margin-right: auto; }
+.section-dark .section-head h2::after { background: var(--lime); }
+/* 코랄 — 작은 강조만 */
+.caption-label.is-latest { background: var(--coral); border-color: var(--coral); color: #fff; opacity: 1; }
+.live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); margin-right: 8px; vertical-align: .1em; animation: livePulse 1.6s infinite; }
+@keyframes livePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,107,53,.6); } 50% { box-shadow: 0 0 0 5px rgba(255,107,53,0); } }
+.scroll-cue span { background: var(--coral); }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } .landing-loc { animation: none; } }
