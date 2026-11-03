@@ -14,7 +14,7 @@ const VIEW = { id: '2d55f05b-32e8-8007-b982-000c5c72ca40', spaceId: 'e1d86494-42
 const PROP = { date: 'DlLv', type: 'SqbJ', note: '{~Xf', title: 'title' }
 
 /** 정적 연혁에 이미 들어간 마지막 날짜 — 이 날짜 '다음날'부터 자동 반영 */
-export const LAST_STATIC_DATE = '2026-10-08'
+export const LAST_STATIC_DATE = '2026-10-24'
 
 /** 샬롬나잇 회차 기준점: 2026-09-27 종리스찬 = 19번째. 이후는 Notion 달력 순서대로 +1 */
 const SHALOM_BASE = { date: '2026-09-27', no: 19 }
