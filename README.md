@@ -111,3 +111,7 @@ pm2 start ecosystem.config.cjs   # http://localhost:3000
 ## 연혁 수동 추가 (2026-11-03)
 - 2026.10.11 Welcome SMS 10기 / 10.17 EG FC / 10.24 조명강의 — 정적 연혁에 추가
 - 노션 자동 항목(10.11·10.18·10.24)은 정적 연혁에 합쳐 넣고 `LAST_STATIC_DATE`를 2026-10-24로 이동 → 자동 반영은 10.25(샬롬나잇 20번째)부터
+
+## llms.txt (AI용 사이트 안내)
+- 파일: `public/llms.txt` → `/llms.txt` 로 제공 (text/plain; charset=utf-8)
+- `src/index.tsx` 에 `app.get('/llms.txt')` 라우트를 catch-all(`app.get('*')`) 앞에 두어 ASSETS 원본을 그대로 반환
