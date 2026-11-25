@@ -116,3 +116,11 @@ pm2 start ecosystem.config.cjs   # http://localhost:3000
 ## llms.txt (AI용 사이트 안내)
 - 파일: `public/llms.txt` → `/llms.txt` 로 제공 (text/plain; charset=utf-8)
 - `src/index.tsx` 에 `app.get('/llms.txt')` 라우트를 catch-all(`app.get('*')`) 앞에 두어 ASSETS 원본을 그대로 반환
+
+## StoryBrand 개편 (2026-11-25) — 방문자가 주인공
+- 섹션 순서: 히어로 → 처음 오신 분 → 당신이 누리게 될 자리(#originals) → FAQ → 담임목사(+예배 영상) → 셀베이션캠프 배너 → 교회 소개 → 예배 → 돌봄 → 주보
+- 히어로: "복음을 누리다" 유지 + 보조문구 "함께하시면 이 좋은 복음, 깊이 누리실 수 있습니다" + CTA "처음 오신 분 안내 →"(#newcomer)
+- 처음 오신 분: 제목 "처음 오셔도 편하게 복음을 누릴 수 있습니다", 03 다음세대(유아·유치·초등) 카드 추가
+- 고유 컨텐츠 → "복음을 누리는 삶이 시작되는 자리"(메뉴명 '누리는 자리'), 샬롬나잇·S12 설명 변경
+- Our Confession: "당신이 복음을 누리도록 돕겠습니다."
+- FAQ 생성기(tools/build_faq.py)는 이제 '담임목사 소개' 앞에 FAQ를 넣습니다.

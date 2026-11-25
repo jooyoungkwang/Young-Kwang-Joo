@@ -61,7 +61,7 @@ p='public/index.html'; s=open(p).read()
 s=re.sub(r'  <!-- 검색엔진·AI용 구조화 데이터.*?</script>\n','',s,flags=re.S)
 s=re.sub(r'    <!-- ======================= 자주 묻는 질문 \(FAQ\).*?</section>\n\n','',s,flags=re.S)
 s=s.replace('  <link rel="stylesheet" href="/static/styles.css" />\n','  <link rel="stylesheet" href="/static/styles.css" />\n'+ldtxt,1)
-anchor='    <!-- ======================= 교회 소개 (smschurch.net'
+anchor='    <!-- ======================= 담임목사 소개'
 assert anchor in s
 s=s.replace(anchor, section+anchor,1)
 open(p,'w').write(s); print(n,'questions')
