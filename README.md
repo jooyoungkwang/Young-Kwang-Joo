@@ -131,3 +131,15 @@ pm2 start ecosystem.config.cjs   # http://localhost:3000
 - 푸터 'System' 열에도 같은 링크
 - 추가 방법: index.html `#systems`의 `<li class="sys-item">`을 복사해 번호·제목·설명·href 수정 (+ 푸터 System 열에 한 줄). 카드 수에 맞춰 칸이 자동 배치됨
 - 예정: 연말정산
+
+## 2026-12 개편 — 01~07 섹션 구조 (이전 'StoryBrand 개편' 섹션 순서를 대체)
+- **순서:** Hero → 01 우리의 고백(#confession) → 02 처음 오신 분 & 새가족(#newcomer) → 03 우리만의 유니크함(#originals) → 04 담임목사·동역자 & 설교(#pastor) → 05 예배시간·오시는 길·시설(#worship) → 06 FAQ & 문의(#faq) → 07 우리가 걸어온 길(#story) → 주보(#bulletin)
+- **Hero:** "복음을 누리다" + 보조문구, 버튼 [처음 오시는 분 안내](#newcomer) [오시는 길](#directions), 주소 한 줄, 하단 바는 주일예배 3회(10:00·11:30·19:00) + "전체 예배시간 →"(#schedule)
+- **02:** 부담 없이 오세요 카드 4개(복장·등록·첫 방문·아이와 함께), 새가족 6단계 여정(#new-family), 다음세대 5부서(#next-gen), 크루와 소그룹·양육프로그램 카드(#care, 바텀시트 유지)
+- **03:** 대표 교재 표지 슬라이드 + 책·교재 4대 카테고리 탭(#books: 전 세대 양육·교재 / 성경 강해집 9 / 예배·찬양·섬김 / 출간 도서) + 시그니처 사역(#signature: 샬롬나잇 · S12 · 셀베이션캠프 #salvation-camp)
+- **04:** 주영광 목사(학력·사역 핵심만, 저서는 03 #books), 김다정 전도사, 동역자 7분 아코디언, 예배 영상(#worship-videos)
+- **05:** 예배시간표(#schedule), 오시는 길(#directions: 주소·전화·지도·서정리역·주차), 시설(#facilities), 교회 시스템(#systems — 심방신청은 여기 한 곳)
+- **06:** FAQ 8문항(등록·새가족 4 / 교회생활 4) + 문의 박스(#contact). `tools/build_faq.py`가 화면과 JSON-LD를 함께 만들고, '07 · 우리가 걸어온 길' 앞에 넣음
+- **07:** 정적 연혁(#history) + /api/history(노션) 자동 병합 그대로
+- **용어:** 목장 → 크루, 리더 → 가이드 (화면·FAQ·JSON-LD·llms.txt). 과거 연혁 원문은 그대로
+- **탭 스크립트:** `public/static/script.js` 맨 아래 '03 책·교재 4대 카테고리 탭'

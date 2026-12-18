@@ -1294,3 +1294,129 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 .footer-top { grid-template-columns: 1.6fr 1.2fr 1fr 1fr 1fr; }
 @media (max-width: 1080px) { .footer-top { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .footer-top { grid-template-columns: 1fr; } }
+
+/* =====================================================================
+   2026-12 개편 — Hero · 01~07 섹션 구조 (기존 색상·타이포 그대로)
+   ===================================================================== */
+/* Hero: 버튼 2개 · 주소 한 줄 · 주일예배 3회 바 */
+.landing-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.landing-addr { margin-top: 16px; font-size: .9rem; color: rgba(255,255,255,.75); letter-spacing: .02em; }
+.landing-addr + .landing-denom { margin-top: 10px; }
+.landing-times .times-group { flex: 1; }
+.landing-times .times-list li .t-time { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .landing-cta .btn { flex: 1 1 calc(50% - 5px); min-width: 0; padding-left: 14px; padding-right: 14px; }
+  .landing-times .times-group .times-label { width: auto; }
+}
+
+/* 섹션 머리 h2 안 강조 · 섹션 머리 안 리드 */
+.section-head h2 em { font-style: normal; color: var(--blue); }
+.section-head .lead { margin-top: 14px; }
+.section-head .lead a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.section-head .intro-facts-inline { margin-top: 22px; }
+
+/* 02 처음 오신 분: 부담 없이 오세요 카드 4개 */
+.ease-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.ease-grid .info-card { padding: 28px 26px; }
+.ease-grid .info-card h3 { font-size: 1.2rem; margin: 6px 0 8px; }
+.ease-grid .info-card p:last-child { color: var(--muted); font-size: .93rem; }
+.nf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: start; margin-top: clamp(56px, 7vw, 88px); }
+.nf-col .mono-label { color: var(--blue); margin-bottom: 10px; }
+.nf-steps a { color: var(--blue); font-weight: 500; white-space: nowrap; }
+.nf-steps span { min-width: 58px; }
+.ng-list li { display: grid; grid-template-columns: 92px 76px 1fr; gap: 12px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.ng-list li:first-child { border-top: 1px solid var(--line); margin-top: 18px; }
+.ng-en { font-family: var(--mono); font-size: .85rem; color: var(--blue); letter-spacing: .04em; }
+.ng-ko { font-weight: 600; }
+.ng-info { color: var(--muted); font-size: .93rem; }
+.nf-care { margin-top: clamp(56px, 7vw, 88px); scroll-margin-top: calc(var(--header-h) + 16px); }
+.nf-care > .mono-label { color: var(--blue); margin-bottom: 10px; }
+.nf-care .care-tile { background: var(--white); }
+.nf-care .care-tile--dark { background: var(--ink); }
+.mok-role { font-style: normal; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--blue); margin-right: 4px; }
+@media (max-width: 1080px) { .ease-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) { .nf-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .ease-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ease-grid .info-card { padding: 20px 18px; }
+  .ease-grid .info-card h3 { font-size: 1.05rem; }
+  .ease-grid .info-card p:last-child { font-size: .86rem; }
+  .ng-list li { grid-template-columns: 78px 1fr; }
+  .ng-info { grid-column: 1 / -1; font-size: .88rem; }
+}
+
+/* 03 유니크함: 책·교재 4대 카테고리 탭 */
+.book-catalog { margin-top: clamp(48px, 6vw, 72px); padding-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--dark-line); scroll-margin-top: calc(var(--header-h) + 16px); }
+.book-catalog-head h3, .sig-head h3 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; letter-spacing: -0.02em; margin-bottom: 22px; }
+.book-catalog-head .card-num, .sig-head .card-num { margin-bottom: 10px; }
+.book-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.book-tab {
+  appearance: none; cursor: pointer; font: inherit; font-size: .92rem; font-weight: 500;
+  padding: 10px 18px; border-radius: 999px; border: 1px solid var(--dark-line); background: transparent; color: #cfcfcf;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.book-tab span { font-family: var(--mono); font-size: .78rem; color: var(--blue-soft); margin-left: 4px; }
+.book-tab:hover { border-color: #6a6a6a; color: #fff; }
+.book-tab[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.book-tab[aria-selected="true"] span { color: #fff; }
+.book-tab:focus-visible { outline: 2px solid var(--blue-soft); outline-offset: 2px; }
+.book-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.book-list li { display: flex; flex-direction: column; gap: 3px; padding: 15px 0; border-bottom: 1px solid var(--dark-line); }
+.book-list b { color: #fff; font-weight: 500; }
+.book-list span { color: #9a9a9a; font-size: .88rem; }
+.book-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.book-chips li { padding: 10px 18px; border: 1px solid var(--dark-line); border-radius: 999px; color: #e6e6e6; font-size: .95rem; }
+.book-chips li::after { content: " 강해"; color: #8e8e8e; font-size: .85em; }
+.book-catalog-foot { margin-top: 26px; }
+.sig-head { margin-top: clamp(56px, 7vw, 88px); padding-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--dark-line); scroll-margin-top: calc(var(--header-h) + 16px); }
+.sig-grid { grid-template-columns: repeat(3, 1fr); padding-top: 8px; border-top: 0; }
+.camp-card {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
+  aspect-ratio: 16 / 9; padding: clamp(18px, 2.4vw, 28px); border-radius: var(--radius); overflow: hidden;
+  background: var(--blue); color: #fff; transition: transform .3s var(--ease);
+}
+.camp-card:hover { transform: translateY(-3px); }
+.camp-card .mono-label { color: rgba(255,255,255,.78); }
+.camp-card-title { font-size: clamp(1.8rem, 3.2vw, 2.6rem); font-weight: 800; line-height: .95; letter-spacing: -0.03em; }
+.camp-card-season { font-size: .86rem; color: rgba(255,255,255,.88); }
+.orig-camp .camp-facts { margin: 4px 0 22px; }
+.orig-camp .camp-facts div { border-bottom-color: var(--dark-line); grid-template-columns: 48px 1fr; color: #e6e6e6; }
+.orig-camp .camp-facts dt { color: #8e8e8e; }
+@media (max-width: 1080px) { .sig-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) { .sig-grid { grid-template-columns: 1fr; gap: 48px; } }
+@media (max-width: 640px) {
+  .book-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-right: -20px; padding-right: 20px; }
+  .book-tabs::-webkit-scrollbar { display: none; }
+  .book-tab { flex: 0 0 auto; padding: 9px 15px; font-size: .86rem; }
+  .book-list { grid-template-columns: 1fr; }
+  .book-list li { padding: 12px 0; }
+}
+
+/* 04 담임목사·동역자 */
+.pastor-name { font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; margin: 8px 0 14px; }
+.pastor-section .intro-block { padding-top: clamp(56px, 7vw, 88px); }
+.pastor-songs a { color: var(--blue); font-weight: 500; }
+
+/* 05 예배시간 · 오시는 길 · 시설 · 교회 시스템 */
+#worship .visit-block { padding-top: clamp(56px, 7vw, 88px); scroll-margin-top: calc(var(--header-h) + 16px); }
+#worship .visit-block > .card-num { margin-bottom: 14px; }
+.visit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.visit-grid .info-card h3 { font-size: 1.2rem; margin: 6px 0 12px; }
+.visit-tel { margin: 6px 0 4px; }
+.visit-tel a { font-family: var(--mono); color: var(--blue); }
+.route-steps { counter-reset: rs; }
+.route-steps li, .park-list li { position: relative; padding: 10px 0 10px 30px; border-bottom: 1px solid var(--line); font-size: .96rem; }
+.route-steps li:last-child, .park-list li:last-child { border-bottom: 0; }
+.route-steps li::before { counter-increment: rs; content: counter(rs); position: absolute; left: 0; top: 11px; width: 20px; height: 20px; border-radius: 999px; background: var(--blue); color: #fff; font-family: var(--mono); font-size: .72rem; display: flex; align-items: center; justify-content: center; }
+.park-list li::before { content: "P"; position: absolute; left: 0; top: 11px; width: 20px; height: 20px; border-radius: 5px; border: 1px solid var(--blue); color: var(--blue); font-family: var(--mono); font-size: .72rem; display: flex; align-items: center; justify-content: center; }
+#systems .sys-card { background: var(--ink); border-color: var(--ink); min-height: 220px; }
+#systems .sys-card:hover { border-color: var(--blue); }
+@media (max-width: 900px) { .visit-grid { grid-template-columns: 1fr; } }
+
+/* 06 FAQ 안 문의 박스 */
+.faq-section .contact-box { margin-top: clamp(48px, 6vw, 72px); }
+
+/* 07 우리가 걸어온 길 */
+#story .hist-col { max-width: 880px; }
+.nf-steps span { white-space: nowrap; }
+@media (max-width: 640px) { .nf-steps li { gap: 12px; } .nf-steps span { min-width: 54px; font-size: .74rem; } }
