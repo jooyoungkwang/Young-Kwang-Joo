@@ -124,3 +124,10 @@ pm2 start ecosystem.config.cjs   # http://localhost:3000
 - 고유 컨텐츠 → "복음을 누리는 삶이 시작되는 자리"(메뉴명 '누리는 자리'), 샬롬나잇·S12 설명 변경
 - Our Confession: "당신이 복음을 누리도록 돕겠습니다."
 - FAQ 생성기(tools/build_faq.py)는 이제 '담임목사 소개' 앞에 FAQ를 넣습니다.
+
+## 교회 시스템 배너 (#systems, 돌봄과 주보 사이)
+- 01 섬김을 누리다 → https://churchmatch-sb3n2np3.manus.space (봉사 매칭 신청)
+- 02 심방신청 → https://churchhub-kopo8lku.manus.space
+- 푸터 'System' 열에도 같은 링크
+- 추가 방법: index.html `#systems`의 `<li class="sys-item">`을 복사해 번호·제목·설명·href 수정 (+ 푸터 System 열에 한 줄). 카드 수에 맞춰 칸이 자동 배치됨
+- 예정: 연말정산

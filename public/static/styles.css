@@ -1270,3 +1270,27 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 .welcome-grid { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 1080px) { .welcome-grid { grid-template-columns: 1fr 1fr; } #nextgen { grid-column: span 2; } }
 @media (max-width: 640px) { .welcome-grid { grid-template-columns: 1fr; } #nextgen { grid-column: auto; } }
+
+/* 교회 시스템 배너 (섬김을 누리다 · 심방신청 · 추후 연말정산) — 카드 수에 맞춰 자동 배치 */
+.sys-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.sys-card {
+  display: flex; flex-direction: column; height: 100%; min-height: 260px;
+  padding: clamp(26px, 3vw, 40px); border: 1px solid var(--dark-line); border-radius: var(--radius);
+  background: #1a1a1a; color: #fff; transition: transform .3s var(--ease), border-color .3s;
+}
+.sys-card:hover { transform: translateY(-4px); border-color: var(--blue); }
+.sys-top { display: flex; justify-content: space-between; align-items: center; }
+.sys-top .card-num { margin: 0; color: var(--blue-soft); }
+.sys-arrow {
+  width: 44px; height: 44px; border-radius: 999px; border: 1px solid currentColor; opacity: .55;
+  display: inline-flex; align-items: center; justify-content: center; transition: background .25s, border-color .25s, opacity .25s;
+}
+.sys-card:hover .sys-arrow { background: var(--blue); border-color: var(--blue); opacity: 1; }
+.sys-title { display: block; margin-top: auto; padding-top: 40px; font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+.sys-desc { display: block; margin-top: 10px; color: #b5b5b5; }
+.sys-cta { display: block; margin-top: 22px; font-weight: 600; color: var(--blue-soft); }
+@media (max-width: 640px) { .sys-card { min-height: 0; } .sys-title { padding-top: 28px; } }
+/* 푸터 5칸 (System 열 추가) */
+.footer-top { grid-template-columns: 1.6fr 1.2fr 1fr 1fr 1fr; }
+@media (max-width: 1080px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .footer-top { grid-template-columns: 1fr; } }
