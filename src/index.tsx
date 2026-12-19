@@ -56,6 +56,15 @@ app.get('/llms.txt', async (c) => {
   return new Response(res.body, { status: 200, headers })
 })
 
+// robots.txt — 검색엔진·AI 크롤러 안내 파일. public/robots.txt 본문을 그대로 반환 (catch-all 보다 먼저)
+app.get('/robots.txt', async (c) => {
+  const res = await c.env.ASSETS.fetch(new Request(new URL('/robots.txt', c.req.url).toString()))
+  if (!res.ok) return c.notFound()
+  const headers = new Headers(res.headers)
+  headers.set('content-type', 'text/plain; charset=utf-8')
+  return new Response(res.body, { status: 200, headers })
+})
+
 // 원페이지 홈페이지: public/index.html 정적 파일을 그대로 서빙
 app.get('*', async (c) => {
   const url = new URL(c.req.url)
