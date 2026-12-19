@@ -529,3 +529,73 @@
     });
   });
 })();
+
+/* ---------- 유아유치부 52주 커리큘럼 라이트박스 (핀치줌 · +/− · 더블탭) ---------- */
+(function () {
+  var dlg = document.getElementById("curriViewer");
+  if (!dlg) return;
+  var stage = document.getElementById("cvStage"), img = document.getElementById("cvImg"), pct = document.getElementById("cvPct");
+  var scale = 1, MIN = 1, MAX = 5, lastTap = 0;
+  function baseW() {
+    var r = (img.naturalWidth || 1024) / (img.naturalHeight || 749);
+    var cs = getComputedStyle(stage), pw = parseFloat(cs.paddingLeft) * 2;
+    return Math.max(120, Math.min(stage.clientWidth - pw, (stage.clientHeight - pw) * r));
+  }
+  function apply(s, cx, cy) {
+    s = Math.min(MAX, Math.max(MIN, s));
+    var k = s / scale;
+    if (cx == null) { cx = stage.clientWidth / 2; cy = stage.clientHeight / 2; }
+    var sl = stage.scrollLeft, st = stage.scrollTop;
+    scale = s;
+    img.style.width = Math.round(baseW() * scale) + "px";
+    stage.scrollLeft = (sl + cx) * k - cx;
+    stage.scrollTop = (st + cy) * k - cy;
+    pct.textContent = Math.round(scale * 100) + "%";
+  }
+  function open() {
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    document.body.style.overflow = "hidden";
+    scale = 1; requestAnimationFrame(function () { apply(1); stage.scrollTo(0, 0); });
+  }
+  function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+  document.querySelectorAll("[data-curri-open]").forEach(function (b) { b.addEventListener("click", open); });
+  dlg.addEventListener("close", function () { document.body.style.overflow = ""; });
+  document.getElementById("cvClose").addEventListener("click", close);
+  document.getElementById("cvIn").addEventListener("click", function () { apply(scale * 1.5); });
+  document.getElementById("cvOut").addEventListener("click", function () { apply(scale / 1.5); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target === stage) close(); });
+  img.addEventListener("load", function () { if (dlg.open) apply(scale); });
+  window.addEventListener("resize", function () { if (dlg.open) apply(scale); });
+  img.addEventListener("dblclick", function (e) {
+    var r = stage.getBoundingClientRect();
+    apply(scale > 1.2 ? 1 : 2.5, e.clientX - r.left, e.clientY - r.top);
+  });
+  stage.addEventListener("wheel", function (e) {
+    if (!e.ctrlKey) return; e.preventDefault();
+    var r = stage.getBoundingClientRect();
+    apply(scale * (e.deltaY < 0 ? 1.12 : 1 / 1.12), e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+  // 핀치줌 · 더블탭 (모바일)
+  var pd = 0, ps = 1;
+  function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+  stage.addEventListener("touchstart", function (e) {
+    if (e.touches.length === 2) { pd = dist(e.touches); ps = scale; }
+    else if (e.touches.length === 1) {
+      var now = Date.now();
+      if (now - lastTap < 300) {
+        var r = stage.getBoundingClientRect();
+        apply(scale > 1.2 ? 1 : 2.5, e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
+        e.preventDefault(); lastTap = 0;
+      } else lastTap = now;
+    }
+  }, { passive: false });
+  stage.addEventListener("touchmove", function (e) {
+    if (e.touches.length !== 2 || !pd) return;
+    e.preventDefault();
+    var r = stage.getBoundingClientRect();
+    var cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left;
+    var cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top;
+    apply(ps * dist(e.touches) / pd, cx, cy);
+  }, { passive: false });
+  stage.addEventListener("touchend", function (e) { if (e.touches.length < 2) pd = 0; });
+})();

@@ -282,6 +282,16 @@
               <li><span class="ng-en">enTeenz</span><span class="ng-ko">중고등부</span><span class="ng-info">주일 오전 11:30 · 2층 중예배실</span></li>
               <li><span class="ng-en">enYouth</span><span class="ng-ko">청년부</span><span class="ng-info">주일 오전 11:30 · 3층 본당</span></li>
             </ul>
+            <!-- 유아유치부 52주 커리큘럼 (누르면 #curriViewer 라이트박스) -->
+            <button type="button" class="curri-card" data-curri-open aria-haspopup="dialog">
+              <span class="curri-thumb"><img src="/static/images/yuchibu-curriculum-52week.png" alt="유아유치부 1년(52주) 커리큘럼 표 미리보기" loading="lazy" /></span>
+              <span class="curri-body">
+                <span class="curri-label">Curriculum · 유아유치부</span>
+                <span class="curri-title">유아유치부 1년(52주) 커리큘럼</span>
+                <span class="curri-desc">『복음을 누리는 우리』 52주 — 권별 주제 · 날짜 · 설교 제목 한눈에 보기</span>
+                <span class="curri-cta">크게 보기 <span aria-hidden="true">↗</span></span>
+              </span>
+            </button>
           </div>
         </div>
 
@@ -537,7 +547,7 @@
             <ul class="book-list">
                 <li><b>『복음을 누리는 우리』</b><span>전 세대 통합 · 대표 양육 교재</span></li>
                 <li><b>『복음을 함께 누리다』 1–5권</b><span>크루 · 소그룹 교재</span></li>
-                <li><b>2026 · 2027 부서별 52주 자체 교재</b><span>유아유치부 · 초등부 · 중고등부</span></li>
+                <li><b>2026 · 2027 부서별 52주 자체 교재</b><span>유아유치부 · 초등부 · 중고등부</span><button type="button" class="curri-link" data-curri-open aria-haspopup="dialog">유치부 52주 커리큘럼 보기 →</button></li>
                 <li><b>『다음세대가 복음을 누리다』</b><span>교사교육 · 현장중심 52주</span></li>
             </ul>
           </div>
@@ -1420,6 +1430,20 @@
       </div>
       <div class="bv-stage" id="bvStage"><img id="bvImg" alt="" /></div>
       <p class="bv-tip">이미지를 누르면 확대 · 좌우로 넘기면 다음 쪽</p>
+    </dialog>
+
+    <dialog class="bulletin-viewer curri-viewer" id="curriViewer" aria-label="유아유치부 1년(52주) 커리큘럼 크게 보기">
+      <div class="bv-bar">
+        <p class="bv-title">유아유치부 1년(52주) 커리큘럼</p>
+        <div class="bv-ctrl">
+          <button type="button" id="cvOut" aria-label="축소">−</button>
+          <span id="cvPct" class="cv-pct">100%</span>
+          <button type="button" id="cvIn" aria-label="확대">+</button>
+          <button type="button" id="cvClose" aria-label="닫기">✕</button>
+        </div>
+      </div>
+      <div class="cv-stage" id="cvStage"><img id="cvImg" src="/static/images/yuchibu-curriculum-52week.png" alt="국제새명성교회 유아유치부 1년(52주) 커리큘럼 — 『복음을 누리는 우리』 1-1~1-9권 권별 주제·날짜·설교 제목" /></div>
+      <p class="bv-tip">두 손가락으로 확대 · +/− 버튼 · 두 번 눌러 확대 <a class="cv-orig" href="/static/images/yuchibu-curriculum-52week.png" target="_blank" rel="noopener">원본 크기로 보기 ↗</a></p>
     </dialog>
 
   </main>

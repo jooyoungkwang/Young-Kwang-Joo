@@ -1431,3 +1431,28 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 .nf-care-info .mono-label { color: var(--blue); margin-bottom: 8px; }
 .nf-care-info p:not(.mono-label) { color: var(--muted); font-size: .95rem; line-height: 1.7; }
 @media (max-width: 640px) { .nf-care-info { grid-template-columns: 1fr; gap: 18px; } }
+
+/* 유아유치부 52주 커리큘럼 카드 + 라이트박스 (2026-12) */
+.curri-card { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; width: 100%; margin-top: 22px; padding: 14px; text-align: left; font: inherit; color: inherit; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; transition: border-color .2s, transform .2s; }
+.curri-card:hover, .curri-card:focus-visible { border-color: var(--blue); transform: translateY(-2px); }
+.curri-thumb { display: block; aspect-ratio: 1024 / 749; border-radius: 8px; overflow: hidden; background: #eee; }
+.curri-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.curri-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.curri-label { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--blue); }
+.curri-title { font-weight: 600; font-size: 1.05rem; }
+.curri-desc { color: var(--muted); font-size: .88rem; line-height: 1.55; }
+.curri-cta { align-self: flex-start; margin-top: 8px; padding: 6px 14px; border-radius: 999px; background: var(--blue); color: #fff; font-size: .85rem; font-weight: 500; }
+.curri-link { align-self: flex-start; margin-top: 6px; padding: 0; background: none; border: 0; font: inherit; font-size: .88rem; font-weight: 500; color: var(--blue-soft); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.curri-link:hover { color: #fff; }
+.cv-pct { min-width: 48px; text-align: center; }
+.cv-stage { flex: 1; min-height: 0; overflow: auto; display: flex; padding: 16px; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
+.cv-stage img { display: block; margin: auto; max-width: none; height: auto; flex: none; user-select: none; -webkit-user-drag: none; }
+.cv-orig { color: var(--blue-soft); margin-left: 10px; white-space: nowrap; }
+.cv-orig:hover { color: #fff; }
+@media (max-width: 640px) {
+  .curri-card { grid-template-columns: 1fr; gap: 12px; }
+  .curri-viewer .bv-bar { padding: 10px 12px; }
+  .curri-viewer .bv-title { font-size: .9rem; }
+  .curri-viewer .bv-ctrl button { width: 36px; height: 36px; }
+  .cv-stage { padding: 8px; }
+}
