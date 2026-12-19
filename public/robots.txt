@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# AI 검색·요약용 사이트 안내 파일
+# llms.txt: https://www.smschurch.net/llms.txt
