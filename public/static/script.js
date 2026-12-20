@@ -599,3 +599,62 @@
   }, { passive: false });
   stage.addEventListener("touchend", function (e) { if (e.touches.length < 2) pd = 0; });
 })();
+
+/* ---------- 사진 크게 보기 (공동체 사진 벽 · ReviveP 갤러리: [data-photo-open] 버튼) ---------- */
+(function () {
+  var viewer = document.getElementById("photoViewer");
+  if (!viewer) return;
+  var btns = Array.prototype.slice.call(document.querySelectorAll("[data-photo-open]"));
+  if (!btns.length) return;
+  var img = document.getElementById("pvImg");
+  var title = document.getElementById("pvTitle");
+  var cap = document.getElementById("pvCaption");
+  var count = document.getElementById("pvCount");
+  var stage = document.getElementById("pvStage");
+  var idx = 0;
+  function info(i) {
+    var btn = btns[i], fig = btn.closest("figure"), im = btn.querySelector("img");
+    var t = fig ? fig.querySelector("strong") : null;
+    var l = fig ? fig.querySelector(".pw-label") : null;
+    var d = fig ? fig.querySelector("figcaption > span:last-child:not(.pw-label)") : null;
+    return {
+      src: im ? im.getAttribute("src") : "",
+      alt: im ? (im.getAttribute("alt") || "") : "",
+      title: ((l && l.textContent) ? l.textContent + " · " : "") + (t ? t.textContent : ""),
+      desc: d ? d.textContent : ""
+    };
+  }
+  function show() {
+    var d = info(idx);
+    img.src = d.src; img.alt = d.alt;
+    title.textContent = d.title;
+    cap.textContent = d.desc;
+    cap.style.visibility = d.desc ? "visible" : "hidden";
+    count.textContent = (idx + 1) + " / " + btns.length;
+    stage.scrollTo(0, 0);
+  }
+  function open(i) {
+    idx = i; show();
+    if (viewer.showModal) viewer.showModal(); else viewer.setAttribute("open", "");
+    document.body.style.overflow = "hidden";
+  }
+  function close() { if (viewer.close) viewer.close(); else viewer.removeAttribute("open"); }
+  function step(d) { idx = (idx + d + btns.length) % btns.length; show(); }
+  btns.forEach(function (b, i) { b.addEventListener("click", function () { open(i); }); });
+  viewer.addEventListener("close", function () { document.body.style.overflow = ""; });
+  document.getElementById("pvClose").addEventListener("click", close);
+  document.getElementById("pvPrev").addEventListener("click", function () { step(-1); });
+  document.getElementById("pvNext").addEventListener("click", function () { step(1); });
+  viewer.addEventListener("click", function (e) { if (e.target === viewer || e.target === stage) close(); });
+  viewer.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+  var sx = null;
+  viewer.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener("touchend", function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+  });
+})();
