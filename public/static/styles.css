@@ -1435,7 +1435,7 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 /* 유아유치부 52주 커리큘럼 카드 + 라이트박스 (2026-12) */
 .curri-card { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; width: 100%; margin-top: 22px; padding: 14px; text-align: left; font: inherit; color: inherit; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; transition: border-color .2s, transform .2s; }
 .curri-card:hover, .curri-card:focus-visible { border-color: var(--blue); transform: translateY(-2px); }
-.curri-thumb { display: block; aspect-ratio: 1024 / 749; border-radius: 8px; overflow: hidden; background: #eee; }
+.curri-thumb { display: block; aspect-ratio: 1920 / 1138; border-radius: 8px; overflow: hidden; background: #eee; }
 .curri-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .curri-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .curri-label { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--blue); }
@@ -1506,3 +1506,26 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 /* 사진 크게 보기 (photoViewer) — 주보 뷰어(.bulletin-viewer) 톤 재사용 */
 .photo-viewer .bv-stage img { cursor: default; }
 .pv-tip { min-height: 1.2em; padding: 12px 16px 14px; color: #cfcfcf; }
+
+/* ============================================================
+   2026-12-21 정비: 사진은 필요한 자리에만 (인라인)
+   - '부서별로 함께 찬양한 얼굴들' 사진 벽 블록 제거 → 다음세대·크루 안으로 분산 배치
+   - 03의 ReviveP 갤러리는 그대로 유지, LED 퍼포먼스 한 장은 갤러리 위에 넓게
+   ============================================================ */
+.photo-inline { columns: 2; column-gap: 14px; margin-top: 26px; }
+.photo-inline > li { break-inside: avoid; -webkit-column-break-inside: avoid; margin: 0 0 14px; }
+.photo-inline .pw-zoom { border-radius: 8px; }
+.photo-inline .pw-card figcaption { padding: 7px 2px 0; gap: 1px; }
+.photo-inline .pw-card strong { font-size: .92rem; }
+.photo-inline .pw-card figcaption > span:last-child:not(.pw-label) { font-size: .82rem; }
+.photo-inline--crew { max-width: 780px; margin-top: 4px; margin-bottom: 34px; }
+@media (max-width: 640px) {
+  .photo-inline { column-gap: 10px; margin-top: 20px; }
+  .photo-inline > li { margin-bottom: 12px; }
+}
+.gallery-wide { margin: clamp(56px, 7vw, 88px) 0 0; }
+.gallery-wide .pw-zoom { border-radius: var(--radius); background: #232323; }
+.gallery-wide .pw-zoom img { aspect-ratio: 16 / 9; object-fit: cover; }
+.gallery-wide figcaption { padding: 12px 2px 0; }
+.gallery-wide strong { color: #fff; font-size: 1.05rem; }
+.gallery-wide figcaption > span:last-child { color: #a8a8a8; font-size: .9rem; }
