@@ -1576,3 +1576,24 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
   .xmas-facts dt { font-size: .66rem; letter-spacing: .05em; }
   .xmas-facts dd { font-size: .91rem; }
 }
+
+/* ============================================================
+   12.25 HBD JESUS 성탄예배 사진 (2026-12-25) — #christmas 바로 아래 섹션 #hbd-jesus
+   · 대표 컷(전경)은 넓게 한 장, 나머지 7장은 기존 사진 벽(.photo-wall--dark) 규칙 그대로
+   · 사진은 원본 비율 그대로(크롭 없음) → 세로 사진(04·05)도 얼굴·머리가 잘리지 않음
+   · 색은 기존 토큰만 사용 (--dark / --dark-line / --blue-soft)
+   ============================================================ */
+.hbdj-section {
+  background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(3,90,172,.14), transparent 70%), var(--dark);
+  border-top: 1px solid var(--dark-line);
+  padding: clamp(56px, 7vw, 96px) 0 clamp(84px, 11vw, 140px);
+}
+.hbdj-section .section-head { margin-bottom: clamp(28px, 4vw, 44px); }
+.hbdj-section .section-head h2 em { color: var(--blue-soft); font-style: normal; }
+.hbdj-lead { margin: 0; }
+.hbdj-lead .pw-zoom { border-radius: var(--radius); background: #232323; }
+.hbdj-lead .pw-zoom img { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 50%; }
+.hbdj-lead figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 2px 0; }
+.hbdj-lead strong { color: #fff; font-size: 1.05rem; font-weight: 600; }
+.hbdj-lead figcaption > span { color: #a8a8a8; font-size: .9rem; }
+.hbdj-wall { margin-top: clamp(18px, 2.4vw, 28px); }
