@@ -246,6 +246,18 @@
       ]
     },
     {
+      "@type": "VideoObject",
+      "@id": "https://www.smschurch.net/#christmas-2026-highlight-video",
+      "name": "2026년 국제새명성, 우리의 크리스마스",
+      "description": "2026년 국제새명성교회 성탄 행사들 하이라이트 요약 모음입니다. 함께 복음을 누른 따뜻한 크리스마스의 순간들을 나눕니다.",
+      "thumbnailUrl": "https://www.smschurch.net/static/images/community/christmas-2026-summary-thumb.jpg",
+      "uploadDate": "2026-12-26",
+      "duration": "PT3M57S",
+      "contentUrl": "https://youtu.be/KhHQuLYbXjs",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/KhHQuLYbXjs",
+      "publisher": { "@id": "https://www.smschurch.net/#church" }
+    },
+    {
       "@type": "Event",
       "@id": "https://www.smschurch.net/#christmas-2026-meltp",
       "name": "MeltP with MAPI (성탄전야 댄스 콘서트)",
@@ -430,6 +442,10 @@
       · 누르면 #photoViewer(공통 사진 크게 보기)로 열립니다.
       · 사진 파일: public/static/images/community/hbd-jesus-2026-01~08-*.jpg (긴 변 1600 · q85)
       · #christmas 는 12/25 예배 후 지워도 이 섹션(#hbd-jesus)은 그대로 남습니다.
+      · 섹션 맨 위 성탄 하이라이트 영상(2026-12-26 추가): 유튜브 KhHQuLYbXjs (일부 공개 · 3분 57초).
+        클릭 전에는 포스터만 보여 주고, 클릭하면 youtube-nocookie 임베드로 재생(.yt 파사드 · script.js 공통).
+        포스터: public/static/images/community/christmas-2026-summary-thumb.jpg (1344×756 · q85)
+        바꿀 때: 아래 .hbdj-video 의 data-yt · data-thumb · data-title · 외부 링크 href
     -->
     <section class="section section-dark hbdj-section" id="hbd-jesus" aria-labelledby="hbdj-title">
       <div class="container">
@@ -438,6 +454,19 @@
           <h2 id="hbdj-title">예수님의 생일을 <em>함께</em> 축하한 날</h2>
           <p class="lead">2026년 12월 25일, 온세대 성탄예배 HBD JESUS. 다음세대와 어른이 함께 찬양하고, 성탄절 세례와 성찬으로 예수님의 생일을 축하했습니다.</p>
         </div>
+
+        <!-- 성탄 하이라이트 영상 (클릭-투-플레이: 포스터 → 클릭 시 유튜브 iframe 재생) -->
+        <figure class="hbdj-video reveal" id="christmas-video">
+          <div class="yt hbdj-video-player" data-yt="KhHQuLYbXjs" data-thumb="/static/images/community/christmas-2026-summary-thumb.jpg" data-title="2026년 국제새명성, 우리의 크리스마스"></div>
+          <figcaption>
+            <div class="hbdj-video-text">
+              <p class="hbdj-video-kicker">Christmas 2026 · Highlight</p>
+              <strong class="hbdj-video-title">2026년 국제새명성, 우리의 크리스마스</strong>
+              <span class="hbdj-video-meta">3분 57초 하이라이트 영상</span>
+            </div>
+            <a class="hbdj-video-link" href="https://youtu.be/KhHQuLYbXjs" target="_blank" rel="noopener noreferrer">유튜브에서 크게 보기 <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
 
         <!-- 대표 컷: 강단 뒤에서 바라본 성탄예배 전경 -->
         <figure class="hbdj-lead pw-card reveal">

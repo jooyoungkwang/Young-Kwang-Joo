@@ -1597,3 +1597,29 @@ body.sheet-open .dm-float { opacity: 0; pointer-events: none; }
 .hbdj-lead strong { color: #fff; font-size: 1.05rem; font-weight: 600; }
 .hbdj-lead figcaption > span { color: #a8a8a8; font-size: .9rem; }
 .hbdj-wall { margin-top: clamp(18px, 2.4vw, 28px); }
+
+/* ============================================================
+   성탄 하이라이트 영상 (2026-12-26) — #hbd-jesus 섹션 맨 위, 사진 갤러리 바로 위
+   · 클릭 전에는 포스터 이미지 + 재생 버튼(.yt 파사드 공통 규칙)만, 클릭하면 유튜브 iframe 재생
+   · 16:9 반응형(.yt 의 aspect-ratio 그대로) · 색은 기존 토큰만 사용
+   ============================================================ */
+.hbdj-video { margin: 0 0 clamp(32px, 4.5vw, 56px); }
+.hbdj-video .yt { border: 1px solid var(--dark-line); box-shadow: 0 24px 60px rgba(0,0,0,.42); }
+.hbdj-video .yt-play { padding: 16px 28px 16px 22px; gap: 12px; font-size: .82rem; }
+.hbdj-video .yt-play svg { width: 18px; height: 18px; }
+.hbdj-video .yt-play:focus-visible { background: var(--blue); border-color: var(--blue); outline: 2px solid #fff; outline-offset: 3px; }
+.hbdj-video figcaption { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; padding: 16px 2px 0; }
+.hbdj-video-kicker { font-family: var(--mono); font-size: .7rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-soft); margin-bottom: 6px; }
+.hbdj-video-title { display: block; color: #fff; font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
+.hbdj-video-meta { display: block; margin-top: 4px; color: #a8a8a8; font-size: .9rem; }
+.hbdj-video-link { flex: none; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 2px; padding-bottom: 2px; border-bottom: 1px solid rgba(156,196,232,.5); color: var(--blue-soft); font-size: .86rem; font-weight: 500; line-height: 1.4; transition: color .2s, border-color .2s; }
+.hbdj-video-link:hover, .hbdj-video-link:focus-visible { color: #fff; border-color: #fff; }
+.hbdj-video-link span { font-family: var(--mono); font-size: .84em; }
+@media (max-width: 640px) {
+  .hbdj-video .yt-play { padding: 11px 18px 11px 15px; gap: 8px; font-size: .7rem; }
+  .hbdj-video .yt-play svg { width: 14px; height: 14px; }
+  .hbdj-video figcaption { padding-top: 12px; align-items: flex-start; gap: 10px 16px; }
+  .hbdj-video-title { font-size: 1.15rem; }
+  .hbdj-video-meta { font-size: .84rem; }
+  .hbdj-video-link { font-size: .82rem; }
+}
