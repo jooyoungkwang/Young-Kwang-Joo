@@ -256,50 +256,6 @@
       "contentUrl": "https://youtu.be/KhHQuLYbXjs",
       "embedUrl": "https://www.youtube-nocookie.com/embed/KhHQuLYbXjs",
       "publisher": { "@id": "https://www.smschurch.net/#church" }
-    },
-    {
-      "@type": "Event",
-      "@id": "https://www.smschurch.net/#christmas-2026-meltp",
-      "name": "MeltP with MAPI (성탄전야 댄스 콘서트)",
-      "startDate": "2026-12-24T20:00:00+09:00",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "description": "성탄전야, 가족과 이웃이 함께 누리는 댄스 콘서트 MeltP with MAPI에 초대합니다. 처음 오시는 분도 편하게 오셔서 성탄의 기쁨을 함께 누리세요.",
-      "location": {
-        "@type": "Place",
-        "name": "국제새명성교회 3층 본당",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "고덕갈평10길 161",
-          "addressLocality": "평택시",
-          "addressRegion": "경기도",
-          "addressCountry": "KR"
-        },
-        "geo": { "@type": "GeoCoordinates", "latitude": 37.063384, "longitude": 127.048356 }
-      },
-      "organizer": { "@id": "https://www.smschurch.net/#church" }
-    },
-    {
-      "@type": "Event",
-      "@id": "https://www.smschurch.net/#christmas-2026-hbd-jesus",
-      "name": "HBD JESUS (온세대 성탄예배)",
-      "startDate": "2026-12-25T11:00:00+09:00",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "description": "예수님의 생일을 함께 축하하는 온세대 성탄예배 HBD JESUS에 초대합니다. 잔치처럼 기쁘게 모이는 성탄예배입니다. 온 가족이 함께 오셔서 성탄의 기쁨을 누리세요.",
-      "location": {
-        "@type": "Place",
-        "name": "국제새명성교회 3층 본당",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "고덕갈평10길 161",
-          "addressLocality": "평택시",
-          "addressRegion": "경기도",
-          "addressCountry": "KR"
-        },
-        "geo": { "@type": "GeoCoordinates", "latitude": 37.063384, "longitude": 127.048356 }
-      },
-      "organizer": { "@id": "https://www.smschurch.net/#church" }
     }
   ]
 }
@@ -383,58 +339,7 @@
         </div>
       </div>
 
-      <a class="scroll-cue" href="#christmas" aria-label="아래로 이동"><span></span></a>
-    </section>
-
-    <!-- ======================= 성탄 소식 2026 (12.24–25) =======================
-      기간 한정 공지: 2026 성탄 행사 2건. 문안은 Pachat '플레이스 관리' seq 71 검수 통과본 그대로.
-      · 12/25(금) 성탄예배가 끝나면 이 섹션(#christmas)을 통째로 지우면 됩니다.
-      · 함께 지울 것: <head> 의 JSON-LD Event 2건(christmas-2026-meltp / christmas-2026-hbd-jesus),
-        public/llms.txt 의 '## 성탄 행사 (2026.12)' 절, public/static/styles.css 맨 끝 '성탄 소식' 블록,
-        그리고 히어로 맨 아래 스크롤 큐의 href(#christmas → 원래 #confession 으로 되돌리기).
-    -->
-    <section class="section section-dark christmas-section" id="christmas" aria-labelledby="christmas-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow eyebrow-light">Christmas 2026 · 성탄 소식</p>
-          <h2 id="christmas-title">성탄의 기쁨을 <em>함께</em> 누리세요</h2>
-        </div>
-
-        <div class="xmas-grid">
-          <!-- 1) MeltP with MAPI — 성탄전야 댄스 콘서트 -->
-          <article class="xmas-card reveal">
-            <div class="xmas-head">
-              <p class="xmas-date">12.24 THU · 20:00</p>
-              <p class="xmas-chip">성탄전야 댄스 콘서트</p>
-            </div>
-            <h3 class="xmas-title">MeltP <span class="xmas-with">with</span> MAPI</h3>
-            <p class="xmas-desc">성탄전야, 가족과 이웃이 함께 누리는 댄스 콘서트 MeltP with MAPI에 초대합니다. 처음 오시는 분도 편하게 오셔서 성탄의 기쁨을 함께 누리세요.</p>
-            <dl class="xmas-facts">
-              <div><dt>일시</dt><dd>12월 24일(목) 저녁 8:00</dd></div>
-              <div><dt>장소</dt><dd>국제새명성교회 3층 본당 (경기도 평택시 고덕갈평10길 161)</dd></div>
-              <div><dt>주차</dt><dd>건물·야외 주차장 이용 가능</dd></div>
-              <div><dt>문의</dt><dd><a href="tel:0316689182">031-668-9182</a></dd></div>
-            </dl>
-          </article>
-
-          <!-- 2) HBD JESUS — 온세대 성탄예배 -->
-          <article class="xmas-card reveal">
-            <div class="xmas-head">
-              <p class="xmas-date">12.25 FRI · 11:00</p>
-              <p class="xmas-chip">온세대 성탄예배</p>
-            </div>
-            <h3 class="xmas-title">HBD JESUS</h3>
-            <p class="xmas-desc">예수님의 생일을 함께 축하하는 온세대 성탄예배 HBD JESUS에 초대합니다. 잔치처럼 기쁘게 모이는 성탄예배입니다. 온 가족이 함께 오셔서 성탄의 기쁨을 누리세요.</p>
-            <dl class="xmas-facts">
-              <div><dt>일시</dt><dd>12월 25일(금) 오전 11:00</dd></div>
-              <div><dt>장소</dt><dd>국제새명성교회 3층 본당 (경기도 평택시 고덕갈평10길 161)</dd></div>
-              <div><dt>드레스코드</dt><dd>잔치</dd></div>
-              <div><dt>주차</dt><dd>건물·야외 주차장 이용 가능</dd></div>
-              <div><dt>문의</dt><dd><a href="tel:0316689182">031-668-9182</a></dd></div>
-            </dl>
-          </article>
-        </div>
-      </div>
+      <a class="scroll-cue" href="#hbd-jesus" aria-label="아래로 이동"><span></span></a>
     </section>
 
     <!-- ======================= 12.25 HBD JESUS 성탄예배 사진 (2026-12-25) =======================
